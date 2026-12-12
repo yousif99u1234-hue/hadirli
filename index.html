@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المقاومة الكهربائية وقانون أوم — درس تفاعلي</title>
+<meta name="claude:search" content="كورس فيزياء تفاعلي للصف الثالث المتوسط عن المقاومة الكهربائية وقانون أوم والعوامل المؤثرة فيها وربط المقاومات والمصابيح والدائرة القصيرة وربط الخلايا. دروس متتابعة بموشن جرافيكس وتجارب دوائر متحركة وأسئلة واختبار نهائي. مصمم كلوحات رسم علمي على ورق مربعات بخطوط بنية وأحمر. Ohm's law interactive physics course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ebe7de;--paper2:#f4f1ea;--ink:#151515;--sepia:#6b4226;--sepia2:#a77b52;--red:#c0392b;--pink:#f6e1dc;--green:#dcebd5;--rose:#f8dfe6;
+--grid:rgba(192,57,43,.12);--grid2:rgba(192,57,43,.26);--label:#8e8d89;--muted:#5f5b54;--rule:rgba(21,21,21,.2);
+--f-lat:"Inter Tight","Helvetica Neue",Arial,sans-serif;--f-ar:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+--f-body:"Noto Naskh Arabic","IBM Plex Sans Arabic",serif;--f-mono:"IBM Plex Mono","IBM Plex Sans Arabic",monospace;
+--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;font-family:var(--f-ar);font-size:17px;line-height:1.8;overflow-x:clip}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.gp{background-color:var(--paper2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:10px 10px,10px 10px,50px 50px,50px 50px}
+.eq{font-family:var(--f-lat);direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap}
+.num{font-family:var(--f-mono);direction:ltr;unicode-bidi:isolate}
+.g{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;text-decoration-thickness:1px;cursor:help}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:60;background:rgba(235,231,222,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--ink);height:54px}
+.bar-in{height:100%;padding:0 22px;display:flex;gap:18px;align-items:center;font:12.5px var(--f-mono);color:var(--muted)}
+.brand{font:800 19px var(--f-lat);color:var(--ink);direction:ltr;letter-spacing:-.02em}
+.pbar{flex:1;height:4px;background:rgba(21,21,21,.12);position:relative;max-width:420px}
+.pbar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--red);transition:width .8s var(--ease)}
+.bar b{color:var(--ink);font-weight:500}
+.btn{font:500 14px var(--f-ar);background:transparent;border:1px solid var(--ink);color:var(--ink);padding:7px 14px;cursor:pointer;border-radius:0;min-height:38px;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.red{border-color:var(--red);color:var(--red)}.btn.red:hover{background:var(--red);color:#fff}
+.btn.solid{background:var(--ink);color:var(--paper)}.btn.solid:hover{background:var(--red);border-color:var(--red)}
+.menu{display:none}
+
+/* layout */
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 54px)}
+.side{position:sticky;top:54px;height:calc(100vh - 54px);overflow:auto;border-inline-end:1px solid var(--ink);padding:18px 0 40px;background:var(--paper)}
+.side h3{font:500 11.5px var(--f-mono);color:var(--red);margin:16px 22px 4px;direction:ltr;text-align:right}
+.side a{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:7px 22px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.55;position:relative;transition:background .2s}
+.side a:hover{background:var(--pink)}
+.side a.cur{background:var(--ink);color:var(--paper)}
+.side a .ck{width:12px;height:12px;border:1px solid currentColor;border-radius:50%;margin-top:5px;transition:background .3s}
+.side a.done .ck{background:var(--red);border-color:var(--red)}
+.side a small{display:block;font:11px var(--f-mono);opacity:.65}
+.stage{padding:0 0 40px;position:relative}
+.page{animation:pageIn .7s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* lesson header */
+.lh{display:grid;grid-template-columns:1fr auto;gap:10px 30px;align-items:end;padding:34px 40px 22px;border-bottom:1px solid var(--ink);position:relative;overflow:hidden}
+.lh .tag{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.lbl{display:inline-block;background:var(--label);color:#fff;font:500 13px/1 var(--f-lat);padding:6px 10px;direction:ltr}
+.lbl.red{background:var(--red)}
+.pg{font:12px var(--f-mono);color:var(--muted)}
+.lh h1{margin:0;font:700 34px/1.35 var(--f-ar)}
+.lh .big{font:800 clamp(44px,6.4vw,92px)/.9 var(--f-lat);letter-spacing:-.045em;direction:ltr;color:var(--ink);white-space:nowrap}
+.lh .big.long{font-size:clamp(36px,4.2vw,64px)}
+.big span{display:inline-block;animation:letter .8s var(--ease) both}
+@keyframes letter{from{opacity:0;transform:translateY(60%) rotate(4deg)}to{opacity:1;transform:none}}
+.lh .no{position:absolute;inset-inline-end:40px;top:30px;font:800 120px/1 var(--f-lat);color:var(--red);opacity:.09;direction:ltr;pointer-events:none}
+
+/* lesson grid */
+.lg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.tx{padding:26px 34px 30px 34px;border-inline-end:1px solid var(--rule)}
+.fx{position:relative}
+.fx-in{position:sticky;top:54px}
+.figbox{position:relative;border-bottom:1px solid var(--rule)}
+.figbox svg{display:block;width:100%;height:auto}
+.cap{position:absolute;bottom:8px;inset-inline-start:12px;font:11px var(--f-mono);color:var(--muted);direction:ltr;background:rgba(244,241,234,.85);padding:1px 6px}
+.blk{margin:0 0 18px;animation:rise .7s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 150ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.tx p{margin:0 0 12px;font:17px/2 var(--f-body)}
+.tx h4{margin:4px 0 8px;font:700 16px var(--f-ar);display:flex;gap:8px;align-items:center}
+.tx h4:before{content:"";width:8px;height:8px;background:var(--red);border-radius:50%;flex:none}
+.box{padding:12px 16px;margin:6px 0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:19px}
+.box.gr{background:var(--green)}.box.pk{background:var(--rose);direction:ltr}
+.frac{display:inline-flex;flex-direction:column;align-items:center;line-height:1.5}
+.frac>span:first-child{border-bottom:1.5px solid var(--ink);padding:0 10px}
+.def{color:#b0306a;font:600 17px/1.95 var(--f-body);border-inline-start:3px solid #b0306a;padding-inline-start:12px}
+.concl{position:relative;background:#fff;border:1px solid #b0306a;padding:14px 16px 12px;font:600 16.5px/1.95 var(--f-body);color:#9c2a5e}
+.concl:before{content:"نستنتج";position:absolute;top:-11px;inset-inline-start:12px;background:#b0306a;color:#fff;font:600 12px var(--f-ar);padding:1px 8px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{border:1px solid var(--ink);background:#fff;padding:3px 10px;font-size:14px;animation:pop .5s var(--spring) both;animation-delay:calc(var(--j)*70ms + 300ms)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.act{border:1px solid var(--ink);margin:10px 0 18px}
+.act-h{display:grid;grid-template-columns:auto 1fr;font:700 16px var(--f-ar)}
+.act-h span:first-child{background:#2f8f3a;color:#fff;padding:6px 16px}
+.act-h span:last-child{background:#f5b183;padding:6px 14px}
+.act-b{padding:14px 16px}
+.act-b>b{color:#b0306a;font-weight:700}
+.steps{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:9px 10px;border-top:1px solid var(--rule);font:15.5px/1.9 var(--f-body);cursor:pointer;transition:background .3s,color .3s;opacity:.6}
+.steps li:before{content:counter(s);font:700 14px var(--f-mono);width:26px;height:26px;border:1px solid var(--ink);display:grid;place-items:center;margin-top:3px;transition:all .3s}
+.steps li.seen{opacity:1}
+.steps li.on{opacity:1;background:var(--pink)}
+.steps li.on:before{background:var(--red);border-color:var(--red);color:#fff}
+.stc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dyk{border:1px solid var(--ink);margin:14px 0}
+.dyk h5{margin:0;background:#f7a84f;font:700 17px var(--f-ar);padding:6px 14px;text-align:center}
+.dyk p{margin:0;padding:12px 14px;background:#d9ecf7;font:15.5px/1.95 var(--f-body)}
+.warn{background:#d6d6d4;padding:14px 16px;border-inline-start:4px solid var(--red)}
+.warn b{color:var(--red);font:700 20px var(--f-ar)}
+
+/* controls + reads */
+.ctrl{padding:14px 20px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;background:var(--paper);border-bottom:1px solid var(--rule)}
+.ctrl label{font:13px var(--f-ar);color:var(--muted);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--ink);flex-wrap:wrap}
+.seg button{font:500 14px var(--f-ar);background:transparent;border:0;border-inline-start:1px solid var(--ink);padding:7px 12px;cursor:pointer;color:var(--ink);min-height:36px;transition:background .2s,color .2s}
+.seg button:first-child{border-inline-start:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:hover:not([aria-pressed="true"]){background:var(--pink)}
+input[type=range]{accent-color:var(--red);width:150px}
+input[type=number]{width:86px;font:16px var(--f-mono);padding:6px 8px;border:1px solid var(--ink);background:#fff;direction:ltr;text-align:center;border-radius:0;transition:border-color .3s}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));border-bottom:1px solid var(--rule)}
+.reads>div{padding:10px 16px;border-inline-start:1px solid var(--rule)}
+.reads>div:first-child{border-inline-start:0}
+.reads .k{font:12px var(--f-ar);color:var(--muted);display:block}
+.reads .v{font:500 26px/1.25 var(--f-mono);direction:ltr;unicode-bidi:isolate;display:block;text-align:right}
+.reads .v small{font-size:13px;color:var(--muted)}
+.note{font:11.5px/1.7 var(--f-mono);color:var(--muted);padding:8px 20px}
+.bars{padding:12px 20px;display:grid;gap:8px}
+.bars .r{display:grid;grid-template-columns:110px 1fr 60px;gap:10px;align-items:center;font-size:13px}
+.bars .t{height:12px;background:rgba(21,21,21,.08);position:relative;direction:ltr}
+.bars .t i{position:absolute;inset-block:0;left:0;background:var(--red);transition:width .7s var(--ease)}
+.bars .t i.s{background:var(--sepia)}
+.bars .r span:last-child{font:13px var(--f-mono);direction:ltr;text-align:left}
+
+/* svg classes */
+.w{fill:none;stroke:#3a2a1f;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.wd{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.6,0,.2,1)}
+.wd.on{stroke-dashoffset:0}
+.pp{opacity:0;transform:scale(.5);transform-box:fill-box;transform-origin:center;transition:opacity .5s,transform .6s var(--spring)}
+.pp.on{opacity:1;transform:none}
+.fd{opacity:0;transition:opacity .6s,transform .6s var(--ease)}
+.fd.on{opacity:1}
+.glow{transition:opacity .7s,transform .7s var(--ease);transform-box:fill-box;transform-origin:center}
+.bulb{transition:fill .6s}.fil{transition:stroke .6s}.crack{transition:opacity .3s}
+.sv-s{font:600 15px var(--f-mono);fill:#151515}
+.sv-m{font:600 12px var(--f-lat);fill:#6b4226}
+.sv-a{font:600 13px var(--f-ar);fill:#151515}
+.sv-r{font:600 12.5px var(--f-mono);fill:#c0392b}
+.sv-b{font:800 22px var(--f-lat);fill:#151515}
+.flame{transform-origin:center bottom;transform-box:fill-box;animation:flick .45s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(1) skewX(0)}to{transform:scaleY(1.1) skewX(4deg)}}
+.wave{animation:wave 1.8s linear infinite;opacity:0}
+@keyframes wave{0%{transform:translateY(0);opacity:0}30%{opacity:.7}100%{transform:translateY(-40px);opacity:0}}
+.shake{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,2px)}}
+.spark{animation:spark .5s ease-out infinite}
+@keyframes spark{from{opacity:1;transform:scale(.4)}to{opacity:0;transform:scale(1.6)}}
+.smoke{animation:smoke 2.4s ease-out infinite}
+@keyframes smoke{from{opacity:.6;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-70px) scale(1.8)}}
+.blink{animation:blink .6s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lampg.click{cursor:pointer}
+.lampg.click:hover .bulb{stroke:#c0392b;stroke-width:2}
+.drag{cursor:grab;touch-action:none}.drag:active{cursor:grabbing}
+
+/* derivation */
+.der{direction:ltr;font:500 19px/2.2 var(--f-lat);text-align:left;padding:8px 14px;background:#fff;border:1px solid var(--rule)}
+.der div{opacity:.12;transform:translateX(-10px);transition:all .6s var(--ease)}
+.der div.on{opacity:1;transform:none}
+.der .c{color:var(--muted);font-size:15px}
+.x{position:relative;display:inline-block}
+.x:after{content:"";position:absolute;left:-2px;right:-2px;top:50%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .6s .3s var(--ease)}
+.der div.on .x:after{transform:scaleX(1)}
+.der b{color:var(--red)}
+
+/* quiz */
+.quiz{border-top:1px solid var(--ink);padding:20px 34px;background:var(--paper)}
+.qq{margin:0 0 10px;font:600 17px/1.8 var(--f-ar)}
+.qn{font:500 11px var(--f-mono);color:#fff;background:var(--red);padding:3px 7px;margin-inline-end:8px;vertical-align:middle}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px}
+.opt{text-align:start;font:15px/1.6 var(--f-ar);background:#fff;border:1px solid var(--ink);padding:9px 12px;cursor:pointer;color:var(--ink);border-radius:0;transition:background .2s,transform .2s}
+.opt b{font:600 13px var(--f-mono);margin-inline-end:8px;color:var(--red)}
+.opt:hover:not(:disabled){background:var(--pink);transform:translateY(-2px)}
+.opt:disabled{cursor:default}
+.opt.right{background:#e3ecd2;border-width:2px;animation:pop .5s var(--spring)}
+.opt.wrong{text-decoration:line-through;color:var(--muted);border-style:dashed;animation:no .4s}
+@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin:10px 0 0;font:15.5px/1.85 var(--f-body);padding:8px 12px;border-inline-start:3px solid var(--ink);background:#fff;animation:rise .5s var(--ease)}
+.fb.ok b{color:#3d6b1f}.fb.no b{color:var(--red)}
+.msg{font:15px/1.8 var(--f-ar);min-height:1.8em}
+.msg.ok{color:#3d6b1f}.msg.no{color:var(--red)}
+.sol{display:none;margin-top:8px;padding:10px 14px;background:#fff;border:1px dashed var(--sepia2);font:16px/2.1 var(--f-body)}
+.sol.on{display:block;animation:rise .5s var(--ease)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+
+/* nav */
+.pnav{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.pnav button{background:none;border:0;padding:20px 34px;text-align:start;cursor:pointer;font:600 17px var(--f-ar);color:var(--ink);transition:background .25s}
+.pnav button:hover{background:var(--ink);color:var(--paper)}
+.pnav button small{display:block;font:12px var(--f-mono);color:var(--red)}
+.pnav button+button{border-inline-start:1px solid var(--ink);text-align:end}
+.pnav button:disabled{visibility:hidden}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);border-bottom:1px solid var(--ink)}
+.cover .ct{padding:40px 40px 30px}
+.cover h1{margin:0;font:800 clamp(46px,5.6vw,100px)/.86 var(--f-lat);letter-spacing:-.05em;direction:ltr;white-space:nowrap;text-align:right}
+.cover .sub{font:600 26px/1.45 var(--f-ar);margin:16px 0 6px}
+.cover .meta{font:12.5px var(--f-mono);color:var(--muted)}
+.cover .concept{margin-top:24px;font:16px/2 var(--f-body);max-width:440px}
+.cover .concept b{font:500 12px var(--f-mono);display:block;border-bottom:1px solid var(--ink);margin-bottom:6px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-bottom:1px solid var(--ink)}
+.map button{background:none;border:0;border-inline-start:1px solid var(--rule);border-top:1px solid var(--rule);padding:18px 20px;text-align:start;cursor:pointer;color:var(--ink);transition:background .25s;animation:rise .6s var(--ease) both;animation-delay:calc(var(--i)*70ms + 300ms)}
+.map button:hover{background:var(--pink)}
+.map b{display:block;font:800 30px var(--f-lat);color:var(--red);direction:ltr;text-align:right}
+.map span{font:600 15px/1.6 var(--f-ar)}
+.map small{display:block;font:11.5px var(--f-mono);color:var(--muted)}
+.obj{display:grid;grid-template-columns:repeat(3,1fr)}
+.obj>div{padding:20px 26px;border-inline-start:1px solid var(--rule)}
+.obj>div:first-child{border-inline-start:0}
+.obj h3{margin:0 0 6px;font:500 12px var(--f-mono);color:var(--muted)}
+.obj ol,.obj p{margin:0;font:15px/1.95 var(--f-body);padding-inline-start:18px}
+.obj p{padding:0}
+.sumlist{list-style:none;margin:0;padding:0}
+.sumlist li{display:grid;grid-template-columns:44px 1fr;padding:10px 0;border-bottom:1px solid var(--rule);font:16px/1.95 var(--f-body);animation:rise .6s var(--ease) both;animation-delay:calc(var(--i)*90ms)}
+.sumlist .lt{font:500 14px var(--f-mono);color:var(--red);direction:ltr}
+.cls{display:grid;gap:6px}
+.cls .it{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;border:1px solid rgba(21,21,21,.3);padding:7px 10px;background:#fff;font:15px/1.7 var(--f-ar);transition:background .3s}
+.cls .it.ok{background:#e3ecd2;border-color:var(--ink)}
+.cls .it.no{border-color:var(--red);animation:no .4s}
+.cls .seg button{font-size:13px;padding:4px 10px;min-height:30px}
+#tip{position:fixed;z-index:100;max-width:290px;background:var(--ink);color:#f3efe6;padding:10px 13px;font:14px/1.75 var(--f-ar);pointer-events:none;opacity:0;transition:opacity .15s}
+#tip b{display:block;color:#f2b7a9;font-weight:600}
+#tip.on{opacity:1}
+table{border-collapse:collapse;width:100%;font:14px var(--f-mono)}
+th{font:500 12px var(--f-ar);color:var(--muted);border-bottom:1px solid var(--ink);padding:4px}
+td{text-align:center;padding:4px;border-bottom:1px solid rgba(21,21,21,.15);direction:ltr}
+.lab{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.lab>div{padding:12px 16px}
+.lab>div+div{border-inline-start:1px solid var(--rule)}
+
+@media (max-width:1100px){.lg{grid-template-columns:1fr}.fx-in{position:static}.tx{border-inline-end:0;border-bottom:1px solid var(--rule);order:2}.fx{order:1}}
+@media (max-width:900px){
+ .app{grid-template-columns:1fr}
+ .side{position:fixed;top:54px;inset-inline-start:0;width:86%;max-width:330px;z-index:55;transform:translateX(105%);transition:transform .4s var(--ease);box-shadow:0 0 0 100vmax rgba(0,0,0,0);border-inline-end:1px solid var(--ink)}
+ html[dir=rtl] .side{transform:translateX(105%)}
+ .side.open{transform:none!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.3)}
+ .menu{display:inline-block}
+ .bar-in{gap:10px;padding:0 12px}.bar .hide-s{display:none}.pbar{max-width:none}
+ .lh,.cover .ct{padding:24px 16px 18px}.tx,.quiz{padding:20px 16px}.pnav button{padding:16px}
+ .cover,.obj,.lab{grid-template-columns:1fr}.obj>div{border-inline-start:0;border-top:1px solid var(--rule)}
+ .lh .no{font-size:70px;inset-inline-end:16px}
+ .lh h1{font-size:25px}
+ .bars .r{grid-template-columns:80px 1fr 52px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".95"/><stop offset=".45" stop-color="#ffb347" stop-opacity=".45"/><stop offset="1" stop-color="#ff9a3c" stop-opacity="0"/></radialGradient>
+ <radialGradient id="heat"><stop offset="0" stop-color="#e8573a" stop-opacity=".55"/><stop offset="1" stop-color="#e8573a" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cold"><stop offset="0" stop-color="#7fc4e8" stop-opacity=".6"/><stop offset="1" stop-color="#7fc4e8" stop-opacity="0"/></radialGradient>
+ <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <pattern id="gp1" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="rgba(192,57,43,.15)" stroke-width=".6"/></pattern>
+ <pattern id="gp" width="50" height="50" patternUnits="userSpaceOnUse"><rect width="50" height="50" fill="url(#gp1)"/><path d="M50 0H0V50" fill="none" stroke="rgba(192,57,43,.3)" stroke-width=".8"/></pattern>
+ <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="5" stroke="#6b4226" stroke-width=".7" stroke-opacity=".45"/></pattern>
+ <pattern id="twist" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)"><line x1="0" y1="0" x2="0" y2="10" stroke="#5a3a20" stroke-width="2"/></pattern>
+ <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="#c0392b" stroke-width="1.4"/></marker>
+ <marker id="arrk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L9 5L0 9" fill="none" stroke="#151515" stroke-width="1.4"/></marker>
+</defs></svg>
+
+<div class="bar"><div class="bar-in">
+ <button class="btn menu" id="menu" aria-label="قائمة الدروس">☰</button>
+ <span class="brand">Resistance</span>
+ <span class="hide-s">كورس الفيزياء · الثالث المتوسط</span>
+ <span class="pbar" aria-hidden="true"><i id="pfill" style="width:0"></i></span>
+ <span><b id="doneN">0</b>/<span id="totN">0</span></span>
+ <span class="hide-s">الدرجة <b id="score">0 / 0</b></span>
+ <button class="btn red" id="reset">إعادة ضبط</button>
+</div></div>
+<div class="app">
+ <nav class="side" id="side" aria-label="محتويات الكورس"></nav>
+ <main class="stage" id="stage"></main>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const fmt=(x,d=2)=>{const p=10**d;return String(Math.round(x*p)/p)};
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SEP='#6b4226';
+const SUB='₁₂₃₄';
+
+/* ---------- state ---------- */
+const KEY='ohm-course-v2';
+let ST={done:{},quiz:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.done)ST=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+
+/* ---------- animation loop + timers ---------- */
+let tickers=[],timers=[],last=0;
+const tick=f=>tickers.push(f);
+const later=(f,ms)=>{timers.push(setTimeout(f,ms))};
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;for(const f of tickers){try{f(dt,t/1000)}catch(e){}}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+function clearScene(){tickers=[];timers.forEach(clearTimeout);timers=[]}
+function tween(dur,fn,done){const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/dur);fn(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(f);else done&&done()};requestAnimationFrame(f)}
+function cnt(el,to,d=2,dur=800){if(!el)return;const from=parseFloat(el.dataset.v||0)||0;el.dataset.v=to;if(RM){el.textContent=fmt(to,d);return}tween(dur,e=>el.textContent=fmt(from+(to-from)*e,d))}
+
+/* moving charges along a path */
+function Flow(g,d,o={}){
+ const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('fill','none');g.appendChild(p);
+ let L=p.getTotalLength();const gap=o.gap||24;const dots=[];
+ const mk=n=>{while(dots.length<n){const c=document.createElementNS(NS,'circle');c.setAttribute('r',o.r||3.1);c.setAttribute('fill',o.color||'#c0392b');c.setAttribute('opacity',0);g.appendChild(c);dots.push(c)}while(dots.length>n)dots.pop().remove()};
+ mk(Math.max(2,Math.floor(L/gap)));
+ const F={target:0,v:0,off:0,set(s){F.target=s;return F},path(d2){p.setAttribute('d',d2);L=p.getTotalLength();mk(Math.max(2,Math.floor(L/gap)))}};
+ tick(dt=>{F.v+=(F.target-F.v)*Math.min(1,dt*3);if(!RM)F.off=(F.off+F.v*dt*(o.k||110))%L;const n=dots.length,op=clamp(F.v*4,0,1);
+  dots.forEach((c,i)=>{const pt=p.getPointAtLength(((i*L/n+F.off)%L+L)%L);c.setAttribute('cx',pt.x.toFixed(1));c.setAttribute('cy',pt.y.toFixed(1));c.setAttribute('opacity',op.toFixed(2))})});
+ return F;
+}
+
+/* ---------- svg parts ---------- */
+const svg=(w,h,inner,lbl='')=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${lbl}" style="direction:ltr">${inner}</svg>`;
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#151515"/>`;
+const wire=(d,o='')=>`<path class="w${o.includes('d')?' wd':''}" ${o.includes('d')?'pathLength="1"':''} d="${d}"/>`;
+function lamp(x,y,id,o={}){const s=o.s||1;return `<g id="${id}" class="lampg ${o.cls||''}" ${o.attr||''} ${s!==1?`transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})"`:''}>
+<circle class="glow" cx="${x}" cy="${y}" r="48" fill="url(#glow)" style="opacity:0;transform:scale(.3)"/>
+<circle class="bulb" cx="${x}" cy="${y}" r="15" fill="#efe7d8" stroke="${SEP}" stroke-width="1.4"/><ellipse cx="${x-5}" cy="${y-5}" rx="4" ry="7" fill="url(#glass)" opacity=".8"/>
+<path class="fil" d="M${x-6},${y+12} L${x-6},${y+2} l3,-5 l3,5 l3,-5 l3,5 L${x+6},${y+12}" fill="none" stroke="#8a6a52" stroke-width="1.3"/>
+<path class="crack" d="M${x-12},${y-9} l7,5 l-3,4 l9,2 l2,-6 l6,1" stroke="#151515" fill="none" stroke-width="1.2" style="opacity:0"/>
+<rect x="${x-8}" y="${y+13}" width="16" height="11" fill="#cdb38c" stroke="${SEP}" stroke-width="1.2"/><line x1="${x-8}" y1="${y+17}" x2="${x+8}" y2="${y+17}" stroke="${SEP}" stroke-width=".7"/><line x1="${x-8}" y1="${y+20.5}" x2="${x+8}" y2="${y+20.5}" stroke="${SEP}" stroke-width=".7"/></g>`}
+function setLamp(id,b,broken){const g=document.getElementById(id);if(!g)return;const on=b>0.015&&!broken;const gl=$('.glow',g);gl.style.opacity=on?Math.min(1,.25+b):0;gl.style.transform=`scale(${on?.35+.75*b:.3})`;
+ $('.bulb',g).setAttribute('fill',on?`rgb(255,${Math.round(236+12*b)},${Math.round(205-95*b)})`:'#efe7d8');$('.fil',g).setAttribute('stroke',on?'#c0392b':'#8a6a52');$('.crack',g).style.opacity=broken?1:0}
+function meter(x,y,L,id,r=26){const R=r*.72,cy=y+6;let ticks='';for(let k=0;k<=6;k++){const a=(-60+20*k)*Math.PI/180;ticks+=`<line x1="${x+R*Math.sin(a)}" y1="${cy-R*Math.cos(a)}" x2="${x+(R+4)*Math.sin(a)}" y2="${cy-(R+4)*Math.cos(a)}" stroke="${SEP}" stroke-width=".8"/>`}
+ return `<g id="${id}"><circle cx="${x}" cy="${y}" r="${r}" fill="#f7f2e6" stroke="${SEP}" stroke-width="1.5"/>${ticks}
+ <g class="ndl" style="transform-origin:${x}px ${cy}px;transform:rotate(-60deg);transition:transform 1.1s var(--spring)"><line x1="${x}" y1="${cy}" x2="${x}" y2="${cy-R*1.08}" stroke="#c0392b" stroke-width="1.7"/></g>
+ <circle cx="${x}" cy="${cy}" r="2.2" fill="#151515"/><text x="${x}" y="${y+r*.8}" text-anchor="middle" class="sv-m">${L}</text></g>`}
+function setMeter(id,f){const n=$(`#${id} .ndl`);if(n)n.style.transform=`rotate(${-60+120*clamp(f,0,1.1)}deg)`}
+function zig(x1,x2,y,h=8,n=6,c=SEP){let d=`M${x1},${y}`;const w=(x2-x1)/(n*2);for(let i=0;i<n*2;i++)d+=` L${x1+w*(i+.5)},${y+(i%2?h:-h)}`;return `<path d="${d} L${x2},${y}" fill="none" stroke="${c}" stroke-width="1.9" stroke-linejoin="round"/>`}
+function zigV(x,y1,y2,h=8,n=5){let d=`M${x},${y1}`;const w=(y2-y1)/(n*2);for(let i=0;i<n*2;i++)d+=` L${x+(i%2?h:-h)},${y1+w*(i+.5)}`;return `<path d="${d} L${x},${y2}" fill="none" stroke="${SEP}" stroke-width="1.9" stroke-linejoin="round"/>`}
+const battV=(x,y)=>`<g><line x1="${x-18}" y1="${y-6}" x2="${x+18}" y2="${y-6}" stroke="#151515" stroke-width="2"/><line x1="${x-10}" y1="${y+6}" x2="${x+10}" y2="${y+6}" stroke="#151515" stroke-width="4.5"/><text x="${x+22}" y="${y-2}" class="sv-s">+</text><text x="${x+15}" y="${y+22}" class="sv-s">−</text></g>`;
+const battH=(x,y)=>`<g><line x1="${x-6}" y1="${y-18}" x2="${x-6}" y2="${y+18}" stroke="#151515" stroke-width="2"/><line x1="${x+6}" y1="${y-10}" x2="${x+6}" y2="${y+10}" stroke="#151515" stroke-width="4.5"/><text x="${x-20}" y="${y-20}" class="sv-s">+</text><text x="${x+10}" y="${y-16}" class="sv-s">−</text></g>`;
+function sw(x1,x2,y,id){return `${dot(x1,y)}${dot(x2,y)}<line id="${id}" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#151515" stroke-width="2.6" stroke-linecap="round" style="transform-origin:${x1}px ${y}px;transform:rotate(-28deg);transition:transform .5s var(--spring)"/>`}
+function setSw(id,c){const e=document.getElementById(id);if(e)e.style.transform=c?'rotate(0deg)':'rotate(-28deg)'}
+function resImg(x,y,w=90,bands=['#7a4a2a','#2b211b','#b3412e','#c9a24a']){const h=26,l=x-w/2;return `<g><line x1="${l-26}" y1="${y}" x2="${l+4}" y2="${y}" stroke="#8a6a52" stroke-width="3"/><line x1="${l+w-4}" y1="${y}" x2="${l+w+26}" y2="${y}" stroke="#8a6a52" stroke-width="3"/>
+<path d="M${l+8},${y-h/2} C${l-4},${y-h/2} ${l-4},${y+h/2} ${l+8},${y+h/2} L${l+w-8},${y+h/2} C${l+w+4},${y+h/2} ${l+w+4},${y-h/2} ${l+w-8},${y-h/2}Z" fill="#e6c79c" stroke="${SEP}" stroke-width="1.2"/>
+${bands.map((c,i)=>`<rect x="${l+14+i*(w-30)/3.2}" y="${y-h/2+1}" width="7" height="${h-2}" fill="${c}"/>`).join('')}<path d="M${l+8},${y-h/2+5} L${l+w-8},${y-h/2+5}" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>`}
+function cyl(x,y,len,d,fill,id=''){return `<g ${id?`id="${id}"`:''}><rect x="${x}" y="${y-d/2}" width="${len}" height="${d}" fill="${fill}" stroke="${SEP}" stroke-width="1.1"/><rect x="${x}" y="${y-d/2}" width="${len}" height="${d}" fill="url(#hatch)" opacity=".45"/><line x1="${x}" y1="${y-d/2+d*.22}" x2="${x+len}" y2="${y-d/2+d*.22}" stroke="#fff" stroke-opacity=".55" stroke-width="${Math.max(1,d*.12)}"/><ellipse cx="${x+len}" cy="${y}" rx="${d/4}" ry="${d/2}" fill="${fill}" stroke="${SEP}"/><ellipse cx="${x}" cy="${y}" rx="${d/4}" ry="${d/2}" fill="#f4e6cc" stroke="#c0392b" stroke-width="1.2"/></g>`}
+function svgPt(s,e){const p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}
+const xsFor=(n,a,b)=>n===1?[(a+b)/2]:Array.from({length:n},(_,i)=>a+(b-a)*i/(n-1));
+function on(sel,root=document){$$(sel,root).forEach(e=>e.classList.add('on'))}
+function off(sel,root=document){$$(sel,root).forEach(e=>e.classList.remove('on'))}
+
+/* ---------- html blocks ---------- */
+const B=h=>`<div class="blk">${h}</div>`;
+const P_=t=>`<p>${t}</p>`;
+const H=t=>`<h4>${t}</h4>`;
+const tools=a=>`<div class="tools">${a.map((t,j)=>`<span style="--j:${j}">${t}</span>`).join('')}</div>`;
+const stepsL=(a,id)=>`<ol class="steps" id="${id}">${a.map((t,i)=>`<li data-s="${i}">${t}</li>`).join('')}</ol><div class="stc"><button class="btn" data-sp="${id}" data-a="prev">السابق</button><button class="btn solid" data-sp="${id}" data-a="play">▶ شغّل الخطوات</button><button class="btn" data-sp="${id}" data-a="next">الخطوة التالية</button></div>`;
+const concl=t=>`<div class="concl">${t}</div>`;
+const act=(t,body)=>`<div class="act"><div class="act-h"><span>نشاط</span><span>${t}</span></div><div class="act-b">${body}</div></div>`;
+const fig=(id,cap,h='')=>`<div class="figbox gp" id="${id}">${h}</div>${cap?`<div class="note" style="border-bottom:1px solid var(--rule)">${cap}</div>`:''}`;
+const seg=(k,opts)=>`<span class="seg" data-k="${k}">${opts.map(([v,t])=>`<button data-v="${v}">${t}</button>`).join('')}</span>`;
+const reads=a=>`<div class="reads">${a.map(([k,id])=>`<div><span class="k">${k}</span><span class="v" id="${id}">—</span></div>`).join('')}</div>`;
+const frac=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+
+/* steppers */
+const STEP={};
+function Stepper(id,n,fn){const S={i:-1,play:false,run(){S.go(0);let k=0;const nx=()=>{k++;if(k<n){S.go(k);later(nx,S.wait||3000)}};later(nx,S.wait||3000)},go(i){S.i=clamp(i,0,n-1);$$(`#${id} li`).forEach((li,k)=>{li.classList.toggle('on',k===S.i);li.classList.toggle('seen',k<=S.i)});fn(S.i)}};STEP[id]=S;return S}
+document.addEventListener('click',e=>{const li=e.target.closest('.steps li');if(li){const S=STEP[li.parentElement.id];if(S){S.play=false;S.go(+li.dataset.s)}return}
+ const b=e.target.closest('[data-sp]');if(!b)return;const S=STEP[b.dataset.sp];if(!S)return;const a=b.dataset.a,n=$$(`#${b.dataset.sp} li`).length;
+ if(a==='next')S.go(S.i+1);else if(a==='prev')S.go(S.i-1);else{timers.forEach(clearTimeout);S.run()}});
+
+/* segmented */
+const ON={};
+function setSeg(k,v){$$(`.seg[data-k="${k}"] button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===String(v)))}
+document.addEventListener('click',e=>{const b=e.target.closest('.seg[data-k] button');if(!b)return;const k=b.parentElement.dataset.k;setSeg(k,b.dataset.v);ON[k]&&ON[k](b.dataset.v)});
+
+/* numeric checks */
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-chk]');
+ if(c){const ids=c.dataset.chk.split(','),m=$('#'+ids[0]+'m');let all=true,empty=false;
+  ids.forEach(id=>{const i=$('#'+id),x=parseFloat(i.value),a=parseFloat(i.dataset.ans),tol=parseFloat(i.dataset.tol||'0.05');if(isNaN(x))empty=true;const ok=!isNaN(x)&&Math.abs(x-a)<=Math.max(tol,Math.abs(a)*.02);i.style.borderColor=isNaN(x)?'':ok?'#3d6b1f':'#c0392b';i.style.borderWidth=ok?'2px':'1px'; if(!ok)all=false});
+  if(m){m.className='msg '+(all?'ok':'no');m.textContent=all?'صحيح.':empty?'أكمل جميع الحقول.':'ليس تماماً. راجع الحقول الحمراء أو اعرض الحل.'}}
+ const so=e.target.closest('[data-sol]');if(so)$('#'+so.dataset.sol).classList.toggle('on');
+});
+
+/* ---------- glossary ---------- */
+const G={
+ res:['المقاومة الكهربائية','خاصية فيزيائية للمادة تبيّن إعاقتها للتيار الكهربائي المنساب خلالها. تساوي V ÷ I وتقاس بالأوم (Ω).'],
+ ohm:['الأوم (Ω)','مقاومة موصل فرق الجهد بين طرفيه فولط واحد ومقدار التيار المار خلاله أمبير واحد.'],
+ amm:['الأميتر','جهاز لقياس التيار الكهربائي، يُربط على التوالي.'],
+ vol:['الفولطميتر','جهاز لقياس فرق الجهد، يُربط على التوازي بين طرفي الجزء المراد قياسه.'],
+ ohmm:['الأوميتر (Ohmmeter)','جهاز يقيس مقدار المقاومة الكهربائية بطريقة مباشرة، والمقاومة غير موصولة بدائرة.'],
+ sup:['فائق التوصيل (superconductor)','مادة تنخفض مقاومتها انخفاضاً كبيراً عند انخفاض درجة حرارتها كثيراً، فتصبح مثالية في نقل الطاقة الكهربائية.'],
+ area:['مساحة المقطع العرضي (A)','مساحة الوجه الذي يظهر لو قطعنا السلك عرضياً.'],
+ req:['المقاومة المكافئة (Req)','مقاومة واحدة تحل محل مجموعة المقاومات وتعطي التيار نفسه عند فرق الجهد نفسه.'],
+ short:['الدائرة القصيرة','مسار مقاومته صغيرة جداً يسلكه معظم التيار متجاوزاً جزءاً من الدائرة.'],
+ emf:['القوة الدافعة الكهربائية (emf)','الفولطية التي تجهزها الخلية أو البطارية للدائرة.'],
+ mang:['المنكانين والكونستنتان','مواد تبقى مقاومتها ثابتة تقريباً مهما اختلفت درجة حرارتها.']
+};
+const gl=(k,t)=>`<span class="g" data-g="${k}" tabindex="0">${t}</span>`;
+const tip=$('#tip');
+function showTip(el){const g=G[el.dataset.g];if(!g)return;tip.innerHTML=`<b>${g[0]}</b>${g[1]}`;const r=el.getBoundingClientRect();tip.classList.add('on');const tw=tip.offsetWidth,th=tip.offsetHeight;tip.style.left=clamp(r.left+r.width/2-tw/2,8,innerWidth-tw-8)+'px';let y=r.top-th-8;if(y<60)y=r.bottom+8;tip.style.top=y+'px'}
+const hideTip=()=>tip.classList.remove('on');
+document.addEventListener('mouseover',e=>{const g=e.target.closest('.g');if(g)showTip(g)});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.g'))hideTip()});
+document.addEventListener('focusin',e=>{const g=e.target.closest('.g');if(g)showTip(g)});
+document.addEventListener('focusout',hideTip);
+addEventListener('scroll',hideTip,{passive:true});
+
+/* ---------- quiz engine ---------- */
+const QZ={};
+const quiz=id=>`<div class="quiz" data-quiz="${id}"></div>`;
+function renderQuiz(id){const el=$(`[data-quiz="${id}"]`);if(!el)return;const q=QZ[id],st=ST.quiz[id];
+ let h=`<p class="qq"><span class="qn">${id[0]==='f'?'Q'+id.slice(1):'تحقّق'}</span>${q.q}</p><div class="opts">`;
+ q.o.forEach((o,i)=>{let c='';if(st){if(i===q.a)c='right';else if(i===st.pick)c='wrong'}h+=`<button class="opt ${c}" data-q="${id}" data-i="${i}" ${st?'disabled':''}><b>${'أبج'[i]}</b>${o}</button>`});
+ h+='</div>';if(st)h+=`<p class="fb ${st.pick===q.a?'ok':'no'}"><b>${st.pick===q.a?'صحيح.':'ليس تماماً.'}</b> ${q.e}</p>`;el.innerHTML=h}
+document.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const id=b.dataset.q,i=+b.dataset.i;
+ ST.quiz[id]={pick:i,first:i===QZ[id].a};if(QZ[id].l)ST.done[QZ[id].l]=1;save();renderQuiz(id);status()});
+
+/* =================== LESSONS =================== */
+const U=['مقدمة','8-3 · قانون أوم','العوامل المؤثرة في مقاومة الموصل','9-3 · طرائق ربط المقاومات','10-3 · الدائرة القصيرة','11-3 · ربط الخلايا الكهربائية','التقويم'];
+const L=[];
+
+/* ---------- 0 cover ---------- */
+L.push({u:0,pg:'ص 60–74',en:'Resistance',ar:'المقاومة الكهربائية وقانون أوم',cover:true,
+tx:()=>{
+ const body="M300,185 C340,185 372,195 372,225 C372,250 355,260 355,280 L355,430 C355,450 372,460 372,485 C372,515 340,525 300,525 C260,525 228,515 228,485 C228,460 245,450 245,430 L245,280 C245,260 228,250 228,225 C228,195 260,185 300,185 Z";
+ const co=(x,y,tx,ty,en,ar,side,d)=>{const w=en.length*8.2+16,lx=side==='l'?tx-w:tx;return `<g class="pp" style="transition-delay:${d}ms"><circle cx="${x}" cy="${y}" r="3.5" fill="#151515"/><polyline points="${x},${y} ${side==='l'?tx+10:tx-10},${ty} ${tx},${ty}" fill="none" stroke="#151515" stroke-width=".8"/><rect x="${lx}" y="${ty-13}" width="${w}" height="24" fill="#8e8d89"/><text x="${lx+8}" y="${ty+4}" font-family="Inter Tight,Arial" font-size="14" font-weight="500" fill="#fff">${en}</text><text x="${tx}" y="${ty+30}" text-anchor="${side==='l'?'end':'start'}" class="sv-a">${ar}</text></g>`};
+ const s=`<defs><clipPath id="cc"><circle cx="380" cy="400" r="300"/></clipPath><clipPath id="rb"><path d="${body}"/></clipPath></defs>
+ <g clip-path="url(#cc)"><rect width="760" height="800" fill="url(#gp)"/></g>
+ <circle cx="380" cy="400" r="300" fill="none" stroke="#c0392b" stroke-opacity=".45" stroke-width=".8" pathLength="1" class="wd" style="stroke-dasharray:1"/>
+ <circle cx="380" cy="400" r="226" fill="none" stroke="#c0392b" stroke-opacity=".25" stroke-width=".6" stroke-dasharray="2 4"/>
+ <line x1="380" y1="20" x2="380" y2="780" stroke="#c0392b" stroke-opacity=".35" stroke-width=".7"/><line x1="60" y1="400" x2="700" y2="400" stroke="#c0392b" stroke-opacity=".2" stroke-width=".7"/>
+ <text x="380" y="30" text-anchor="middle" font-size="22" font-family="Inter Tight">+</text><text x="380" y="792" text-anchor="middle" font-size="22" font-family="Inter Tight">+</text>
+ <g transform="translate(380,400) scale(1.32) translate(-300,-355)">
+  <line x1="300" y1="95" x2="300" y2="187" stroke="#8a6a52" stroke-width="5" stroke-linecap="round"/><line x1="300" y1="523" x2="300" y2="615" stroke="#8a6a52" stroke-width="5" stroke-linecap="round"/>
+  <path d="${body}" fill="#ecd6b0"/>
+  <g clip-path="url(#rb)"><rect x="220" y="180" width="160" height="350" fill="url(#hatch)" opacity=".55"/><path d="M330,185 C352,260 352,450 330,525 L380,525 L380,185Z" fill="#a77b52" opacity=".28"/><path d="M255,185 C245,260 245,450 255,525 L220,525 L220,185Z" fill="#fff8ea" opacity=".45"/>
+   <rect x="220" y="232" width="160" height="22" fill="#7a4a2a"/><rect x="220" y="300" width="160" height="20" fill="#2b211b"/><rect x="220" y="352" width="160" height="20" fill="#b3412e"/><rect x="220" y="462" width="160" height="20" fill="#c9a24a"/>
+   ${[0,1,2,3,4,5,6].map(i=>`<path d="M220,${265+i*28} Q300,${250+i*28} 380,${275+i*28}" fill="none" stroke="#6b4226" stroke-opacity=".28" stroke-width=".8"/>`).join('')}</g>
+  <path d="${body}" fill="none" stroke="#6b4226" stroke-width="1.3"/>
+  <ellipse cx="300" cy="200" rx="46" ry="9" fill="none" stroke="#c0392b" stroke-width="1" stroke-dasharray="3 3"/>
+ </g>
+ <g id="hfl"></g>
+ <line x1="520" y1="160" x2="520" y2="640" stroke="#c0392b" marker-start="url(#arr)" marker-end="url(#arr)" class="pp" style="transition-delay:900ms"/><text x="528" y="408" class="sv-r">L</text>
+ ${co(322,166,230,150,'Cross-section · A','مساحة المقطع العرضي','l',600)}
+ ${co(300,420,190,440,'Material','نوع المادة','l',800)}
+ ${co(520,300,560,280,'Length · L','طول الموصل','r',1000)}
+ <g><path class="flame" d="M470,650 C482,668 480,690 470,690 C460,690 458,668 470,650Z" fill="#f0a830" stroke="#c0392b" stroke-width=".8"/><rect x="463" y="690" width="14" height="40" fill="#e9c94a" stroke="${SEP}"/></g>
+ ${co(470,640,560,600,'Temperature','درجة الحرارة','r',1200)}
+ <text x="40" y="640" font-family="Inter Tight" font-size="118" font-weight="800" fill="#151515">Ω</text><text x="40" y="676" class="sv-r">unit / ohm · الأوم</text>
+ <text x="40" y="66" font-family="IBM Plex Mono" font-size="12" fill="#5f5b54">NO. 8-3 → 11-3</text><text x="40" y="104" font-family="Inter Tight" font-size="34" font-weight="700">R = V / I</text>
+ <text x="735" y="780" font-family="IBM Plex Mono" font-size="11" fill="#5f5b54" transform="rotate(-90 735 780)">fig. 00 — resistor, drawn</text>`;
+ const map=L.map((l,i)=>[l,i]).filter(([l,i])=>i>0&&(i===1||L[i-1].u!==l.u)).map(([l,i],k)=>`<button data-go="${i}" style="--i:${k}"><b>${String(k+1).padStart(2,'0')}</b><span>${U[l.u]}</span><small>${l.pg}</small></button>`).join('');
+ return `<section class="cover"><div class="ct">
+  <span class="lbl red">Physics · الفيزياء</span>
+  <h1 style="margin-top:18px">${'Resistance'.split('').map((c,i)=>`<span style="display:inline-block;animation:letter .9s var(--ease) both;animation-delay:${i*45}ms">${c}</span>`).join('')}</h1>
+  <div class="sub">المقاومة الكهربائية وقانون أوم</div>
+  <div class="meta">الثالث المتوسط · الفصل الثالث · البنود 8-3 ← 11-3 · ص 60–74 · ${L.length-2} درساً + اختبار</div>
+  <p class="concept"><b>concept / الفكرة</b>كل موصل ${gl('res','يعيق')} مرور التيار الكهربائي بمقدارٍ ما. في هذا الكورس نقيس هذه الإعاقة، ونكتشف العوامل التي تغيّرها، ثم نتعلم كيف نربط المقاومات والمصابيح والخلايا لنتحكم بالتيار. كل صفحة من الكتاب صارت درساً فيه تجربة متحركة تشغّلها بيدك.</p>
+  <div class="row" style="margin-top:20px"><button class="btn solid" data-go="1">ابدأ الكورس ←</button><button class="btn" data-go="${L.length-1}">اذهب للاختبار النهائي</button></div>
+ </div><div class="gp" id="hero">${svg(760,800,s,'رسم علمي لمقاومة كهربائية')}</div></section>
+ <div class="map">${map}</div>
+ <div class="obj">
+  <div><h3>01 / بنهاية الكورس تستطيع أن</h3><ol><li>تحسب المقاومة من قراءتي ${gl('amm','الأميتر')} و${gl('vol','الفولطميتر')}، وتقيسها بـ${gl('ohmm','الأوميتر')}.</li><li>تفسّر أثر الحرارة والطول و${gl('area','مساحة المقطع')} ونوع المادة.</li></ol></div>
+  <div><h3>02 / وأيضاً</h3><ol start="3"><li>تحسب ${gl('req','المقاومة المكافئة')} على التوالي والتوازي، وتقارن بينهما.</li><li>تفسّر ${gl('short','الدائرة القصيرة')} وتحسب ${gl('emf','emf')} الكلية للخلايا.</li></ol></div>
+  <div><h3>03 / كيف تستعمله</h3><p>تنقّل بين الدروس من القائمة أو بزرّي السابق والتالي (أو الأسهم في لوحة المفاتيح). شغّل الخطوات، حرّك المنزلقات، واسحب الأجزاء. تقدّمك يُحفظ في متصفحك.</p></div>
+ </div>`},
+init(){const g=$('#hfl');Flow(g,'M380,40 L380,760',{gap:34,r:3.4,k:60}).set(.9);later(()=>on('#hero .pp, #hero .wd'),100)}
+});
+
+/* ---------- 1 ohm's law ---------- */
+L.push({u:1,pg:'ص 60',en:"Ohm's law",ar:'قانون أوم',quiz:'l1',
+tx:()=>B(P_(`لقد وجد العالم أوم أن حاصل قسمة فرق الجهد الكهربائي بين طرفي المقاوم على مقدار التيار المنساب فيه يساوي مقداراً ثابتاً ضمن حدود معينة، وقد سُمّي هذا الثابت بـ${gl('res','المقاومة الكهربائية')}، وتقاس بـ${gl('ohm','الأوم')} ويرمز له (Ω).`))
+ +B(P_('لقد صاغ العالم أوم العلاقة بين فرق الجهد الكهربائي والتيار المنساب خلال المقاوم بالعلاقة الآتية:'))
+ +B(`<div class="box gr">المقاومة = ${frac('فرق الجهد','التيار')}</div><div class="box pk eq" style="display:flex">Resistance = ${frac('Potential difference','Current')}</div><div class="box pk eq" style="display:flex">R (Ω) = ${frac('V (volt)','I (Ampere)')}</div>`)
+ +B(`<div class="def">الأوم: مقاومة موصل فرق الجهد بين طرفيه فولطاً واحداً، ومقدار التيار المار خلاله أمبيراً واحداً.</div>`)
+ +B(H('جرّب: هل يتغير ناتج V ÷ I؟')+P_('حرّك منزلق فرق الجهد في الشكل. التيار يتغير مع فرق الجهد، لكن ناتج قسمتهما يبقى ثابتاً: هذا الثابت هو المقاومة.'))
+ +B(H('مثلث قانون أوم (إضافة للتذكّر)')+`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div id="tri" style="width:220px"></div><div><p style="margin:0">اضغط على الرمز الذي تريد حسابه:</p><div class="eq" id="trf" style="font-size:28px;font-weight:700;color:var(--red);min-height:44px">R = V ÷ I</div></div></div>`),
+fx:()=>fig('f1','fig. A — تيار يمر في مقاوم ثابت (المقاومة 5Ω قيمة توضيحية)')+`<div class="ctrl"><label for="v1">فرق الجهد <input type="range" id="v1" min="0" max="10" step="0.5" value="5"><span class="num" id="v1v">5 V</span></label></div>`+reads([['فرق الجهد V','r1V'],['التيار I','r1I'],['V ÷ I','r1R']])+`<div class="bars"><div class="r"><span>فرق الجهد</span><span class="t"><i id="b1V" class="s"></i></span><span id="b1Vt"></span></div><div class="r"><span>التيار</span><span class="t"><i id="b1I"></i></span><span id="b1It"></span></div></div>`,
+init(){
+ const s=`${wire('M50,144 L50,90 L176,90')}${wire('M364,90 L490,90 L490,139')}${wire('M490,191 L490,240 L50,240 L50,156')}
+ ${wire('M176,90 L176,32 L244,32')}${wire('M296,32 L364,32 L364,90')}${dot(176,90)}${dot(364,90)}<g id="g1"></g>
+ ${resImg(270,90,110)}${battV(50,150)}${meter(490,165,'A','m1A')}${meter(270,32,'V','m1V')}
+ <text x="270" y="130" text-anchor="middle" class="sv-a">المقاوم R</text><text x="40" y="200" class="sv-a" text-anchor="middle">البطارية</text><text x="530" y="170" class="sv-a">أميتر</text><text x="330" y="22" class="sv-a">فولطميتر</text>
+ <text id="t1" x="270" y="215" text-anchor="middle" class="sv-b" style="font-size:26px">V ÷ I = 5 Ω</text>`;
+ $('#f1').innerHTML=svg(580,270,s,'دائرة قانون أوم');
+ const F=Flow($('#g1'),'M50,144 L50,90 L490,90 L490,240 L50,240 L50,156');
+ const up=()=>{const V=+$('#v1').value,I=V/5;$('#v1v').textContent=V+' V';setMeter('m1A',I/2);setMeter('m1V',V/10);F.set(I/2);
+  cnt($('#r1V'),V,1);cnt($('#r1I'),I,2);$('#r1R').textContent=V>0?'5 Ω':'—';$('#t1').textContent=V>0?`${fmt(V,1)} ÷ ${fmt(I,2)} = 5 Ω`:'V = 0 → I = 0';
+  $('#b1V').style.width=V*10+'%';$('#b1I').style.width=I*50+'%';$('#b1Vt').textContent=fmt(V,1)+' V';$('#b1It').textContent=fmt(I,2)+' A'};
+ $('#v1').addEventListener('input',up);later(up,300);
+ // triangle
+ const T=`<path d="M110,10 L210,180 L10,180Z" fill="#fff" stroke="#151515" stroke-width="1.5"/><line x1="52" y1="108" x2="168" y2="108" stroke="#151515"/><line x1="110" y1="108" x2="110" y2="180" stroke="#151515"/>
+ ${[['V',110,85],['I',72,160],['R',148,160]].map(([k,x,y])=>`<g class="trk" data-k="${k}" style="cursor:pointer"><circle cx="${x}" cy="${y-10}" r="20" fill="transparent"/><text x="${x}" y="${y}" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="30">${k}</text></g>`).join('')}<text x="110" y="140" text-anchor="middle" font-size="16" font-family="Inter Tight">×</text>`;
+ $('#tri').innerHTML=svg(220,190,T,'مثلث قانون أوم');
+ const F2={V:'V = I × R',I:'I = V ÷ R',R:'R = V ÷ I'};
+ $('#tri').addEventListener('click',e=>{const k=e.target.closest('.trk');if(!k)return;$$('#tri .trk text').forEach(t=>t.setAttribute('fill','#151515'));$('text',k).setAttribute('fill','#c0392b');$('#trf').textContent=F2[k.dataset.k];$('#trf').animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400})});
+}});
+
+/* ---------- 2 activity: measure small resistance ---------- */
+L.push({u:1,pg:'ص 60–61',en:'Measuring R',ar:'نشاط: قياس مقاومة صغيرة بالأميتر والفولطميتر',quiz:'l2',
+tx:()=>B(act('قياس مقاومة كهربائية صغيرة المقدار باستعمال الأميتر والفولطميتر',`<b>أدوات النشاط:</b>${tools(['أسلاك توصيل','جهاز أميتر (A)','جهاز فولطميتر (V)','بطارية','مفتاح كهربائي','مقاومة صغيرة المقدار'])}<b style="display:block;margin-top:12px">الخطوات:</b>
+ ${stepsL(['نربط الأجهزة الكهربائية كما موضح في الشكل (22)، مع مراعاة ربط الأميتر على التوالي مع المقاومة المطلوب حساب مقدارها، وربط الفولطميتر على التوازي بين طرفيها.','نغلق الدائرة الكهربائية ونسجّل قراءة كل من الأميتر والفولطميتر.','نقسم مقدار قراءة الفولطميتر (فرق الجهد) على مقدار قراءة الأميتر (التيار)، نحصل على مقدار المقاومة طبقاً لقانون أوم.'],'st2')}`))
+ +B(`<div class="box gr">مقدار المقاومة = ${frac('مقدار قراءة الفولطميتر','مقدار قراءة الأميتر')}</div><div class="box pk eq" style="display:flex">R (Ω) = ${frac('V (volt)','I (Ampere)')}</div>`)
+ +B(H('المختبر الحر: سجّل قراءاتك بنفسك')+P_('بعد الخطوات، اختر عيّنة وغيّر فولطية البطارية وسجّل ثلاث قراءات على الأقل. تُرسم القراءات على منحني (V–I)، ثم احسب مقدار المقاومة.')+`<div class="row"><label for="ans2">مقاومة العيّنة =</label><input type="number" id="ans2" step="0.1"><span class="num">Ω</span><button class="btn" id="chk2">تحقق</button></div><div class="msg" id="msg2"></div>`),
+fx:()=>fig('f2','fig. 22 — مخطط الدائرة الكهربائية (المصباح في الكتاب يمثل مقاومة صغيرة)')+`<div class="ctrl"><label>العيّنة ${seg('s2',[[0,'المعروضة'],[1,'مجهولة X'],[2,'مجهولة Y']])}</label><label for="v2">البطارية <input type="range" id="v2" min="0" max="12" step="0.5" value="6"><span class="num" id="v2v">6 V</span></label><button class="btn" id="rec2">سجّل القراءة</button><button class="btn" id="clr2">مسح</button></div>`
+ +reads([['قراءة الفولطميتر','r2V'],['قراءة الأميتر','r2I'],['عدد القراءات','r2n']])+`<div class="lab"><div><table><thead><tr><th>#</th><th>V (فولط)</th><th>I (أمبير)</th></tr></thead><tbody id="tb2"></tbody></table></div><div id="g2"></div></div>`,
+init(){
+ const R=[4,6,10],S={s:0,V:6,c:0,rows:[],ok:{}};
+ const s=`${wire('M60,194 L60,120 L200,120','d')}${wire('M320,120 L460,120 L460,184','d')}${wire('M460,236 L460,300 L290,300','d')}${wire('M230,300 L60,300 L60,206','d')}
+ ${wire('M190,120 L190,45 L234,45','d')}${wire('M286,45 L330,45 L330,120','d')}<g id="g2f"></g>
+ <g class="pp" style="transition-delay:200ms">${battV(60,200)}<text x="96" y="250" class="sv-a">البطارية</text></g>
+ <g class="pp" style="transition-delay:500ms"><rect x="200" y="108" width="120" height="24" fill="#f4f1ea"/>${zig(200,320,120)}<text id="t2r" x="260" y="152" text-anchor="middle" class="sv-m">R = ?</text><text x="260" y="170" text-anchor="middle" class="sv-a" font-size="11">مقاومة صغيرة</text></g>
+ <g class="pp" style="transition-delay:800ms">${meter(460,210,'A','m2A')}<text x="496" y="214" class="sv-a">الأميتر</text></g>
+ <g class="pp" style="transition-delay:1100ms">${dot(190,120)}${dot(330,120)}${meter(260,45,'V','m2V')}<text x="300" y="20" class="sv-a">الفولطميتر</text></g>
+ <g class="pp" style="transition-delay:1400ms">${sw(230,290,300,'sw2')}<text x="260" y="326" text-anchor="middle" class="sv-a">المفتاح</text></g>
+ <g id="dv2" class="fd"><rect x="120" y="335" width="300" height="44" fill="#151515"/><text x="270" y="364" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="20" fill="#fff" id="dv2t">R = 6 V ÷ 1.5 A = 4 Ω</text></g>`;
+ $('#f2').innerHTML=svg(540,390,s,'دائرة قياس المقاومة');
+ const F=Flow($('#g2f'),'M60,194 L60,120 L460,120 L460,300 L60,300 L60,206');
+ const up=()=>{const r=R[S.s],I=S.c?S.V/r:0,V=S.c?S.V:0;setMeter('m2A',I/3);setMeter('m2V',V/12);F.set(I/2.5);cnt($('#r2V'),V,1);cnt($('#r2I'),I,2);$('#r2n').textContent=S.rows.length;$('#v2v').textContent=S.V+' V';
+  $('#tb2').innerHTML=S.rows.length?S.rows.map((x,i)=>`<tr><td>${i+1}</td><td>${fmt(x.V,1)}</td><td>${fmt(x.I,2)}</td></tr>`).join(''):'<tr><td colspan="3" style="font-family:var(--f-ar);color:#5f5b54">لا توجد قراءات بعد</td></tr>';graph()};
+ const graph=()=>{const W=300,H=220,ml=40,mb=34,mt=10,mr=10,pw=W-ml-mr,ph=H-mt-mb,X=i=>ml+i/3*pw,Y=v=>mt+ph-v/12*ph;let g=`<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="url(#gp)" stroke="${SEP}" stroke-width=".9"/>`;
+  for(let i=0;i<=3;i++)g+=`<text x="${X(i)}" y="${H-mb+15}" text-anchor="middle" class="sv-m">${i}</text>`;for(let v=0;v<=12;v+=3)g+=`<text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" class="sv-m">${v}</text>`;
+  g+=`<text x="${ml+pw/2}" y="${H-3}" text-anchor="middle" class="sv-m">I (A)</text><text x="10" y="${mt+ph/2}" class="sv-m" transform="rotate(-90 10 ${mt+ph/2})" text-anchor="middle">V (V)</text>`;
+  if(S.rows.length>=2){const k=S.rows.reduce((a,x)=>a+x.V/x.I,0)/S.rows.length,ie=Math.min(3,12/k);g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(ie)}" y2="${Y(k*ie)}" stroke="#151515" stroke-dasharray="5 4" pathLength="1" class="wd on"/>`}
+  S.rows.forEach(x=>g+=`<circle cx="${X(x.I)}" cy="${Y(x.V)}" r="5" fill="#c0392b" class="pp on"/>`);$('#g2').innerHTML=svg(W,H,g,'منحني V-I')};
+ const St=Stepper('st2',3,i=>{if(i>=0){on('#f2 .wd, #f2 .pp')}S.c=i>=1?1:0;setSw('sw2',S.c);if(i>=1){S.s=0;S.V=6;setSeg('s2',0);$('#v2').value=6}
+  if(i>=2){$('#dv2t').textContent='R = 6 V ÷ 1.5 A = 4 Ω';on('#dv2');$('#t2r').textContent='R = 4 Ω'}else{off('#dv2');$('#t2r').textContent='R = ?'}up()});St.wait=2600;
+ const ensure=()=>{if(St.i<1)St.go(1)};
+ ON.s2=v=>{ensure();S.s=+v;S.rows=[];off('#dv2');$('#t2r').textContent=S.s?'R = ?':'R = 4 Ω';$('#msg2').textContent='';up()};
+ $('#v2').addEventListener('input',e=>{ensure();S.V=+e.target.value;off('#dv2');up()});
+ $('#rec2').addEventListener('click',()=>{ensure();const m=$('#msg2');if(S.V<=0){m.className='msg no';m.textContent='ارفع فولطية البطارية فوق الصفر.';return}if(S.rows.some(x=>x.V===S.V)){m.className='msg no';m.textContent='سجّلت هذه الفولطية من قبل؛ جرّب قيمة أخرى.';return}
+  if(S.rows.length>=8)S.rows.shift();S.rows.push({V:S.V,I:S.V/R[S.s]});S.rows.sort((a,b)=>a.V-b.V);m.textContent='';up()});
+ $('#clr2').addEventListener('click',()=>{S.rows=[];up()});
+ $('#chk2').addEventListener('click',()=>{const x=parseFloat($('#ans2').value),r=R[S.s],m=$('#msg2');if(isNaN(x)){m.className='msg no';m.textContent='اكتب رقماً.';return}
+  if(Math.abs(x-r)<.15){m.className='msg ok';m.textContent=`صحيح. مقاومة العيّنة ${r} Ω وتبقى ثابتة مهما تغيّرت الفولطية.`;$('#dv2t').textContent=`R = ${fmt(S.V,1)} V ÷ ${fmt(S.V/r,2)} A = ${r} Ω`;on('#dv2');$('#t2r').textContent=`R = ${r} Ω`}
+  else{m.className='msg no';m.textContent='ليس تماماً. اقسم قراءة الفولطميتر على قراءة الأميتر المقابلة لها.'}});
+ setSeg('s2',0);up();later(()=>St.go(0),500);
+}});
+
+/* ---------- 3 ohmmeter ---------- */
+L.push({u:1,pg:'ص 61',en:'Ohmmeter',ar:'القياس المباشر: جهاز الأوميتر',quiz:'l3',
+tx:()=>B(P_(`ويمكن قياس مقدار المقاومة الكهربائية بطريقة مباشرة، وذلك باستعمال جهاز ${gl('ohmm','الأوميتر')} Ohmmeter. لاحظ الشكل (23).`))
+ +B(`<div class="def">يتوجب عند استعمال جهاز الأوميتر أن تكون المقاومة المطلوب قياسها غير موصولة بدائرة كهربائية. لاحظ الشكل (24).</div>`)
+ +B(P_('في الشكل (24) الدائرة الكهربائية مفتوحة (I = 0A)، فالمقاومة R = 6Ω المطلوب قياسها بالأوميتر لا ينساب فيها تيار، ويقيسها الجهاز بشكل صحيح.'))
+ +B(H('جرّب')+P_('اختر المقاومة، ثم اختر حالتها، واضغط «قِس». لاحظ ماذا يحدث لقراءة الجهاز إذا كانت المقاومة في دائرة مغلقة يمر فيها تيار.')),
+fx:()=>fig('f3','fig. 23 · 24 — جهاز الأوميتر')+`<div class="ctrl"><label>المقاومة ${seg('s3r',[[0,'385 Ω (الشكل 23)'],[1,'6 Ω (الشكل 24)']])}</label><label>حالتها ${seg('s3m',[[0,'مفصولة'],[1,'في دائرة مفتوحة'],[2,'في دائرة مغلقة']])}</label><button class="btn solid" id="ms3">قِس</button></div><div class="note" id="n3" style="font:15px var(--f-ar);color:var(--ink)"></div>`,
+init(){
+ const S={r:0,m:0};const RV=[385,6];
+ const probe=(x,c,id)=>`<g id="${id}" style="transition:transform .8s var(--spring);transform:translateY(-70px)"><rect x="${x-6}" y="250" width="12" height="44" rx="3" fill="${c}" stroke="#151515"/><rect x="${x-4}" y="292" width="8" height="8" fill="#ddd" stroke="#151515"/><line x1="${x}" y1="300" x2="${x}" y2="326" stroke="#555" stroke-width="2.5"/></g>`;
+ const s=`<path id="cR" d="M230,214 C230,240 175,230 175,180" fill="none" stroke="#b3412e" stroke-width="4"/><path id="cB" d="M290,214 C290,240 345,230 345,180" fill="none" stroke="#222" stroke-width="4"/>
+ <rect x="150" y="12" width="220" height="210" rx="18" fill="#34342f" stroke="#151515"/><rect x="164" y="24" width="192" height="104" rx="8" fill="#4a4a44"/>
+ <text x="260" y="42" text-anchor="middle" font-family="Inter Tight" font-size="10" fill="#cfcfc6">4000 Count / Bar Graph</text>
+ <rect x="178" y="48" width="164" height="68" fill="#b9c4ad" stroke="#151515"/><text id="lcd3" x="330" y="102" text-anchor="end" font-family="IBM Plex Mono" font-weight="500" font-size="42" fill="#1d2318">----</text><text id="u3" x="190" y="66" font-family="Inter Tight" font-size="12" fill="#1d2318">Ω</text>
+ ${['MODE','R.HOLD','D.HOLD'].map((t,i)=>`<rect x="${172+i*62}" y="138" width="52" height="16" rx="3" fill="#55554e"/><text x="${198+i*62}" y="150" text-anchor="middle" font-family="Inter Tight" font-size="9" fill="#e5e5dc">${t}</text>`).join('')}
+ <circle cx="260" cy="188" r="22" fill="#55554e" stroke="#151515"/><line x1="260" y1="188" x2="248" y2="172" stroke="#e5e5dc" stroke-width="3"/>
+ <rect x="80" y="320" width="380" height="50" fill="#e7e2d6" stroke="${SEP}"/>${Array.from({length:30},(_,i)=>`<circle cx="${92+i*12.5}" cy="360" r="1.6" fill="#a99f8c"/>`).join('')}
+ <g id="cir3" class="fd">${wire('M343,330 L480,330 L480,339')}${wire('M480,351 L480,375 L340,375')}${wire('M300,375 L177,375 L177,330')}${battV(480,345)}${sw(300,340,375,'sw3')}<text id="i3" x="410" y="398" text-anchor="middle" class="sv-r">I = 0 A</text><g id="g3"></g></g>
+ ${resImg(260,330,110)}<text id="rl3" x="260" y="312" text-anchor="middle" class="sv-m">R = 385 Ω</text>
+ ${probe(175,'#b3412e','pR')}${probe(345,'#222','pB')}`;
+ $('#f3').innerHTML=svg(540,410,s,'جهاز أوميتر يقيس مقاومة');
+ const F=Flow($('#g3'),'M480,339 L480,330 L343,330 L177,330 L177,375 L480,375 L480,351',{k:140});
+ const set=()=>{const r=RV[S.r];$('#rl3').textContent=`R = ${r} Ω`;$('#cir3').classList.toggle('on',S.m>0);setSw('sw3',S.m===2);F.set(S.m===2?.9:0);$('#i3').textContent=S.m===2?'I ≠ 0':'I = 0 A';
+  $('#lcd3').textContent='----';$('#lcd3').classList.remove('blink');$('#pR').style.transform=$('#pB').style.transform='translateY(-70px)';$('#n3').textContent=''};
+ const meas=()=>{$('#pR').style.transform=$('#pB').style.transform='translateY(0)';const r=RV[S.r];let k=0;
+  const fl=()=>{k++;if(k<10){$('#lcd3').textContent=String(Math.round(Math.random()*999));later(fl,70)}else{
+   if(S.m===2){$('#lcd3').textContent='Err';$('#lcd3').classList.add('blink');$('#n3').innerHTML='<b style="color:var(--red)">القراءة خاطئة:</b> المقاومة موصولة بدائرة مغلقة يمر فيها تيار. افصلها أولاً.'}
+   else{$('#lcd3').textContent=r===6?'6.0':String(r);$('#n3').innerHTML=S.m===1?'القراءة صحيحة: الدائرة مفتوحة (I = 0A) فلا ينساب تيار في المقاومة.':'القراءة صحيحة: المقاومة غير موصولة بدائرة.'}}};later(fl,700)};
+ ON.s3r=v=>{S.r=+v;set()};ON.s3m=v=>{S.m=+v;set()};$('#ms3').addEventListener('click',()=>{set();later(meas,60)});
+ setSeg('s3r',0);setSeg('s3m',0);set();later(meas,700);
+}});
+
+/* ---------- 4 temperature ---------- */
+L.push({u:2,pg:'ص 62',en:'Temperature',ar:'العوامل: 1- درجة الحرارة',quiz:'l4',
+tx:()=>B(`<h4 style="color:#1a7fb0">العوامل التي يتوقف عليها مقدار مقاومة الموصل:</h4>`)
+ +B(P_('<b style="color:#2f8f3a">1- درجة الحرارة:</b> يتغير مقدار مقاومة بعض المواد باختلاف درجة الحرارة التي تتعرض لها، فالمواد الموصلة النقية تزداد مقاومتها مع ارتفاع درجة حرارتها (كالنحاس مثلاً). فعند تسخين سلك من النحاس المربوط على التوالي مع مصباح كهربائي، نلاحظ أن توهج المصباح يقل تدريجياً مع ارتفاع درجة حرارة سلك النحاس نتيجة لنقصان تيار الدائرة. لاحظ الشكل (25).'))
+ +B(`<div class="def">وتفسير ذلك هو ازدياد مقاومة الموصل بارتفاع درجة حرارته.</div>`)
+ +B(P_(`ومن الجدير بالذكر أن انخفاض درجة حرارة بعض المواد انخفاضاً كبيراً يجعلها ${gl('sup','فائقة التوصيل (superconductor)')} ومثالية في نقل الطاقة الكهربائية.`)+`<div class="gp" id="sc" style="border:1px solid var(--rule)"></div><div class="row"><button class="btn solid" id="cool">❄ برّد السلك بشدة</button><button class="btn" id="warm">أعده لدرجة حرارة الغرفة</button></div>`)
+ +B(P_(`وتوجد مواد مثل <b>الكاربون</b> حيث تقل مقاومتها الكهربائية بارتفاع درجة الحرارة. وهناك مواد أخرى تبقى مقاومتها ثابتة تقريباً مهما اختلفت درجة حرارتها (${gl('mang','كالمنكانين والكونستنتان')}).`)),
+fx:()=>fig('f4','fig. 25 — تسخين سلك مقاوم مربوط على التوالي مع مصباح')+`<div class="ctrl"><label>مادة السلك ${seg('s4m',[[0,'نحاس'],[1,'كاربون'],[2,'منكانين']])}</label><label>الشمعات المشتعلة ${seg('s4n',[[0,'0'],[1,'1'],[2,'2'],[3,'3']])}</label></div>`+reads([['مقاومة السلك (نسبةً للبارد)','r4R'],['تيار الدائرة (A)','r4I'],['توهج المصباح %','r4B']])+`<div class="note" id="n4" style="font:15px var(--f-ar);color:var(--ink)"></div><div class="note">مقدار التغير لكل شمعة، وبطارية 6V ومصباح 5Ω: قيم توضيحية مضافة؛ اتجاه التغير من الكتاب.</div>`,
+init(){
+ const M=[{n:'النحاس',k:.35},{n:'الكاربون',k:-.12},{n:'المنكانين',k:.004}],S={m:0,n:0};
+ let coil='';for(let k=0;k<16;k++)coil+=`<ellipse cx="${157+k*15}" cy="200" rx="6.5" ry="15" fill="none" stroke-width="1.7"/>`;
+ let waves='';[200,250,300,350].forEach((x,i)=>waves+=`<path class="wave" style="animation-delay:${i*.45}s" d="M${x},180 q6,-8 0,-16 q-6,-8 0,-16" fill="none" stroke="#e8573a" stroke-width="1.4"/>`);
+ const s=`${wire('M40,60 L250,60')}${wire('M262,60 L480,60 L480,200 L390,200')}${wire('M150,200 L40,200 L40,150')}${wire('M40,110 L40,60')}<g id="g4"></g>
+ ${battH(256,60)}<text x="256" y="100" text-anchor="middle" class="sv-a">بطارية</text>${lamp(130,36,'L4')}<text x="130" y="90" text-anchor="middle" class="sv-a">مصباح كهربائي</text>
+ ${sw(40,40,150,'x')}<line x1="40" y1="110" x2="40" y2="150" stroke="#151515" stroke-width="2.6"/>${dot(40,110)}${dot(40,150)}<text x="48" y="134" class="sv-a" font-size="11">مفتاح مغلق</text>
+ <text x="330" y="52" class="sv-a" font-size="11">سلك توصيل</text>
+ <ellipse id="ht4" cx="270" cy="200" rx="110" ry="40" fill="url(#heat)" style="opacity:0;transition:opacity 1s"/><g id="wv4" style="opacity:0;transition:opacity 1s">${waves}</g>
+ <g id="coil4" stroke="#6b4226" style="transition:stroke 1.2s">${coil}</g>
+ ${[150,390].map(x=>Array.from({length:7},(_,k)=>`<ellipse cx="${x}" cy="${216+k*8}" rx="14" ry="4.5" fill="#d9d4ca" stroke="${SEP}" stroke-width=".9"/>`).join('')+`<rect x="${x-24}" y="272" width="48" height="8" fill="#cdb38c" stroke="${SEP}"/><text x="${x}" y="300" text-anchor="middle" class="sv-a" font-size="11">حامل</text>`).join('')}
+ ${[215,270,325].map((x,i)=>`<rect x="${x-7}" y="246" width="14" height="44" fill="#e9c94a" stroke="${SEP}"/><line x1="${x}" y1="246" x2="${x}" y2="238" stroke="#151515"/><g id="fl4${i}" style="opacity:0;transition:opacity .5s"><path class="flame" d="M${x},210 C${x+9},224 ${x+7},240 ${x},240 C${x-7},240 ${x-9},224 ${x},210Z" fill="#f0a830" stroke="#c0392b" stroke-width=".7"/><path d="M${x},224 C${x+3},230 ${x+3},238 ${x},238 C${x-3},238 ${x-3},230 ${x},224Z" fill="#fff3c4"/></g>`).join('')}
+ <text id="tc4" x="270" y="170" text-anchor="middle" class="sv-a">سلك مقاوم (النحاس)</text><rect x="120" y="290" width="300" height="8" fill="#cdb38c" stroke="${SEP}"/><text x="270" y="318" text-anchor="middle" class="sv-a">شمعات للتسخين</text>
+ <rect x="505" y="70" width="12" height="150" rx="6" fill="#fff" stroke="${SEP}"/><rect id="th4" x="508" y="200" width="6" height="18" fill="#c0392b" style="transition:all 1s var(--ease)"/><circle cx="511" cy="226" r="10" fill="#c0392b"/><text x="511" y="62" text-anchor="middle" class="sv-m">T</text>`;
+ $('#f4').innerHTML=svg(540,330,s,'تسخين سلك مقاوم');
+ const F=Flow($('#g4'),'M250,60 L40,60 L40,200 L480,200 L480,60 L262,60');
+ const up=()=>{const m=M[S.m],Rr=1+m.k*S.n,I=6/(5+5*Rr),b=clamp(.7*(I/.6)**2,0,1),h=S.n/3;F.set(I/.8);setLamp('L4',b);
+  for(let i=0;i<3;i++)$('#fl4'+i).style.opacity=i<S.n?1:0;$('#ht4').style.opacity=h;$('#wv4').style.opacity=S.n?1:0;
+  $('#coil4').setAttribute('stroke',`rgb(${Math.round(107+(214-107)*h)},${Math.round(66-20*h)},38)`);const th=18+120*h;$('#th4').setAttribute('y',218-th);$('#th4').setAttribute('height',th);
+  $('#tc4').textContent=`سلك مقاوم (${m.n})`;cnt($('#r4R'),Rr,2);cnt($('#r4I'),I,3);cnt($('#r4B'),Math.round(b/.7*100),0);
+  $('#n4').textContent=S.n===0?'السلك بارد: هذه حالة المقارنة. أشعل الشمعات.':S.m===0?'ارتفعت حرارة النحاس فازدادت مقاومته، فقلّ تيار الدائرة وقلّ توهج المصباح.':S.m===1?'ارتفعت حرارة الكاربون فقلّت مقاومته، فازداد التيار وازداد التوهج.':'مقاومة المنكانين ثابتة تقريباً، فلم يتغير التوهج.'};
+ ON.s4m=v=>{S.m=+v;up()};ON.s4n=v=>{S.n=+v;up()};setSeg('s4m',0);setSeg('s4n',0);up();
+ later(()=>{if(S.n===0){S.n=1;setSeg('s4n',1);up()}},1600);later(()=>{if(S.n===1){S.n=2;setSeg('s4n',2);up()}},3200);
+ // superconductor
+ const sc=`<rect x="20" y="58" width="300" height="14" fill="#b38b63" stroke="${SEP}"/><rect id="frost" x="16" y="50" width="308" height="30" fill="url(#cold)" style="opacity:0;transition:opacity 1.2s"/><g id="gsc"></g>
+ <text x="20" y="30" class="sv-a">مقاومة السلك</text><rect x="110" y="18" width="200" height="14" fill="rgba(21,21,21,.08)"/><rect id="rbar" x="110" y="18" width="200" height="14" fill="#c0392b" style="transition:width 1.6s var(--ease)"/>
+ <text id="sct" x="170" y="108" text-anchor="middle" class="sv-a">درجة حرارة الغرفة</text>`;
+ $('#sc').innerHTML=svg(340,120,sc,'فائق التوصيل');const F2=Flow($('#gsc'),'M20,65 L320,65',{gap:16,r:2.6,k:80}).set(.25);
+ $('#cool').addEventListener('click',()=>{$('#frost').style.opacity=1;$('#rbar').setAttribute('width',2);F2.set(1.6);$('#sct').textContent='تبريد شديد ← R ≈ 0 : فائق التوصيل'});
+ $('#warm').addEventListener('click',()=>{$('#frost').style.opacity=0;$('#rbar').setAttribute('width',200);F2.set(.25);$('#sct').textContent='درجة حرارة الغرفة'});
+}});
+
+/* ---------- 5 length ---------- */
+L.push({u:2,pg:'ص 62–63',en:'Length',ar:'العوامل: 2- طول الموصل',quiz:'l5',
+tx:()=>B(P_('<b style="color:#2f8f3a">2- طول الموصل:</b> تتناسب مقاومة الموصل طردياً مع طوله (تزداد مقاومة الموصل بازدياد طوله). لاحظ الشكل (26).')+`<div class="gp" id="f26" style="border:1px solid var(--rule)"></div><div class="note" style="text-align:center">الشكل (26) — السلك الأطول مقاومته أكبر، فيمر فيه تيار أقل عند فرق الجهد نفسه</div>`)
+ +B(act('العلاقة بين مقاومة الموصل وطوله',`<b>أدوات النشاط:</b>${tools(['بطارية فولطيتها مناسبة','سلك موصل (مصنوع من مادة النيكل كروم) طويل نسبياً','مصباح كهربائي','أميتر','أسلاك توصيل','ماسكين من مادة موصلة','مفتاح كهربائي'])}<b style="display:block;margin-top:12px">الخطوات:</b>
+ ${stepsL(['نربط دائرة كهربائية عملية متوالية الربط تحتوي الأميتر والبطارية والمصباح والسلك والمفتاح الكهربائي، الشكل (27).','نضع الماسكين بين طرفي السلك ونلاحظ توهج المصباح ونسجّل قراءة الأميتر.','نحرّك الماسكين على السلك نحو بعضهما تدريجياً (لتصغير طول السلك المستعمل في الدائرة)، نلاحظ حصول ازدياد تدريجي في توهج المصباح وازدياد تدريجي في قراءة الأميتر في الوقت نفسه. وتفسير ذلك هو ازدياد التيار المنساب بالدائرة بنقصان مقدار مقاومة الموصل نتيجة لنقصان طوله.'],'st5')}`))
+ +B(concl('نستنتج من هذا النشاط أن مقاومة الموصل (R) تتناسب طردياً مع طوله (L) بثبوت العوامل الأخرى.')),
+fx:()=>fig('f5','fig. 27 — اسحب الماسك الأحمر على السلك')+reads([['طول السلك المستعمل','r5L'],['مقاومة السلك (Ω)','r5R'],['قراءة الأميتر (A)','r5I'],['توهج المصباح %','r5B']])+`<div class="note">مقاومة السلك الكامل 12Ω، والمصباح 4Ω، والبطارية 6V: قيم توضيحية مضافة.</div>`,
+init(){
+ // fig 26
+ const f26=`${cyl(60,45,180,16,'#d8b58a')}<text x="150" y="25" text-anchor="middle" class="sv-r">L</text><g id="ga"></g>
+ ${cyl(60,110,360,16,'#d8b58a')}<text x="240" y="90" text-anchor="middle" class="sv-r">2L</text><g id="gb"></g>
+ <text x="260" y="50" class="sv-m">R</text><text x="440" y="115" class="sv-m">2R</text>`;
+ $('#f26').innerHTML=svg(480,140,f26,'سلكان بطولين مختلفين');Flow($('#ga'),'M60,45 L240,45',{gap:20,r:2.6,k:80}).set(1);Flow($('#gb'),'M60,110 L420,110',{gap:20,r:2.6,k:80}).set(.5);
+ const S={x:470,built:0};const x0=70,x1=470;
+ const s=`${wire('M30,50 L104,50','d')}${wire('M116,50 L358,50','d')}${wire('M402,50 L510,50 L510,150','d')}${wire('M104,50 L30,50 L30,240 L70,240','d')}
+ <path id="lead5" class="w" d=""/><g id="g5"></g>
+ <line x1="${x0}" y1="240" x2="${x1}" y2="240" stroke="#8b6a4a" stroke-width="6"/><line x1="${x0}" y1="240" x2="${x1}" y2="240" stroke="url(#twist)" stroke-width="6" opacity=".35"/>
+ <text x="270" y="275" text-anchor="middle" class="sv-a">سلك من النيكل كروم</text>
+ ${battH(110,50)}${lamp(230,26,'L5')}${meter(380,50,'A','m5A',22)}<text x="380" y="92" text-anchor="middle" class="sv-a">أميتر</text>
+ <g><path d="M${x0-8},222 l8,12 l8,-12" fill="#151515"/><text x="${x0}" y="212" text-anchor="middle" class="sv-a" font-size="11">ماسك</text></g>
+ <g id="cl5" class="drag" style="transition:transform .25s"><rect x="-16" y="196" width="32" height="40" fill="transparent"/><path d="M-9,220 l9,14 l9,-14z" fill="#c0392b"/><circle cx="0" cy="212" r="6" fill="#c0392b"/><text x="0" y="196" text-anchor="middle" class="sv-r">اسحب</text></g>
+ <line id="dim5" x1="${x0}" y1="292" x2="${x1}" y2="292" stroke="#c0392b" marker-start="url(#arr)" marker-end="url(#arr)"/>`;
+ $('#f5').innerHTML=svg(540,310,s,'سلك نيكل كروم مع ماسكين');
+ const svgE=$('#f5 svg');const F=Flow($('#g5'),'M0,0 L1,1');
+ const up=(fast)=>{const x=S.x,fr=(x-x0)/(x1-x0),Rw=12*fr,I=6/(4+Rw),b=clamp((I/1.5)**2*1.1,0,1);
+  $('#cl5').style.transition=fast?'none':'transform .25s';$('#cl5').style.transform=`translate(${x}px,0)`;
+  const ld=`M${x},226 C${x},170 510,210 510,150`;$('#lead5').setAttribute('d',ld);$('#dim5').setAttribute('x2',x);
+  F.path(`M104,50 L30,50 L30,240 L${x},240 L${x},226 C${x},170 510,210 510,150 L510,50 L116,50`);F.set(I/1.3);
+  setLamp('L5',b);setMeter('m5A',I/1.5);$('#r5L').textContent=Math.round(fr*100)+'%';$('#r5R').textContent=fmt(Rw,1);$('#r5I').textContent=fmt(I,2);$('#r5B').textContent=Math.round(b*100)};
+ let drag=false;const cl=$('#cl5');
+ cl.addEventListener('pointerdown',e=>{drag=true;cl.setPointerCapture(e.pointerId);if(St.i<1)St.go(1)});
+ cl.addEventListener('pointermove',e=>{if(!drag)return;S.x=clamp(svgPt(svgE,e).x,x0+30,x1);up(true)});
+ cl.addEventListener('pointerup',()=>drag=false);
+ const anim=(to)=>{const fr=S.x;tween(2600,e=>{S.x=fr+(to-fr)*e;up(true)})};
+ const St=Stepper('st5',3,i=>{on('#f5 .wd');if(i===1){S.x=x1;up()}if(i===2){S.x=x1;up();later(()=>anim(150),500)}});St.wait=3400;
+ up();later(()=>St.go(0),400);
+}});
+
+/* ---------- 6 cross-section area ---------- */
+L.push({u:2,pg:'ص 63–64',en:'Cross-section',ar:'العوامل: 3- مساحة المقطع العرضي',quiz:'l6',
+tx:()=>B(P_(`<b style="color:#2f8f3a">3- مساحة المقطع العرضي للموصل:</b> تتناسب مقاومة الموصل عكسياً مع ${gl('area','مساحة مقطعه العرضي')} (تقل مقاومة الموصل بازدياد مساحة مقطعه). لاحظ الشكل (28).`)+`<div class="gp" id="f28" style="border:1px solid var(--rule)"></div><div class="note" style="text-align:center">الشكل (28) — السلك الأغلظ مقاومته أصغر، فيمر فيه تيار أكبر</div>`)
+ +B(act('العلاقة بين مقاومة الموصل ومساحة مقطعه العرضي',`<b>أدوات النشاط:</b>${tools(['بطارية فولطيتها مناسبة','سلكان متماثلان من النيكل كروم','مصباح كهربائي','أميتر','أسلاك توصيل','مفتاح كهربائي'])}<b style="display:block;margin-top:12px">الخطوات:</b>
+ ${stepsL(['نربط دائرة كهربائية عملية متوالية الربط تحتوي البطارية والمصباح والأميتر والمفتاح وأحد سلكي النيكل كروم، الشكل (29).','نغلق المفتاح ونلاحظ توهج المصباح ونسجّل قراءة الأميتر.','نفتح الدائرة، ثم نجدل السلكين معاً فنحصل على سلك مساحة مقطعه ضعف مساحة مقطع السلك الواحد (2A)، ونربطه في الدائرة نفسها، الشكل (30).','نغلق المفتاح، نلاحظ ازدياد توهج المصباح وازدياد قراءة الأميتر. وتفسير ذلك هو ازدياد التيار المنساب في الدائرة بنقصان مقاومة الموصل نتيجة ازدياد مساحة مقطعه العرضي.'],'st6')}`))
+ +B(concl('نستنتج من هذا النشاط أن مقاومة الموصل (R) تتناسب عكسياً مع مساحة مقطعه العرضي (A) بثبوت العوامل الأخرى.')),
+fx:()=>fig('f6','fig. 29 · 30 — سلك واحد، ثم سلكان مجدولان (2A)')+reads([['مساحة المقطع','r6A'],['مقاومة السلك (Ω)','r6R'],['قراءة الأميتر (A)','r6I'],['توهج المصباح %','r6B']])+`<div class="note">مقاومة السلك الواحد 8Ω، والمصباح 4Ω، والبطارية 6V: قيم توضيحية مضافة.</div>`,
+init(){
+ const f28=`${cyl(60,40,360,10,'#d8b58a')}<text x="440" y="45" class="sv-m">A → R</text><g id="g28a"></g>${cyl(60,105,360,30,'#d8b58a')}<text x="440" y="110" class="sv-m">2A → R/2</text><g id="g28b"></g>`;
+ $('#f28').innerHTML=svg(500,135,f28,'سلكان بمقطعين مختلفين');Flow($('#g28a'),'M60,40 L420,40',{gap:22,r:2.4,k:70}).set(.5);
+ const fb=$('#g28b');Flow(fb,'M60,97 L420,97',{gap:22,r:2.4,k:70}).set(1);Flow(fb,'M60,113 L420,113',{gap:22,r:2.4,k:70}).set(1);
+ const s=`${wire('M40,50 L104,50','d')}${wire('M116,50 L500,50 L500,230 L440,230','d')}${wire('M40,50 L40,230 L55,230','d')}${wire('M90,230 L100,230','d')}<g id="g6"></g>
+ ${battH(110,50)}<text x="110" y="90" text-anchor="middle" class="sv-a">بطارية</text>${lamp(250,26,'L6')}${meter(390,50,'A','m6A',22)}<text x="390" y="92" text-anchor="middle" class="sv-a">أميتر</text>
+ ${sw(55,90,230,'sw6')}<text x="72" y="262" text-anchor="middle" class="sv-a" font-size="11">مفتاح</text>
+ <rect x="94" y="216" width="12" height="30" fill="#5a5048"/><rect x="434" y="216" width="12" height="30" fill="#5a5048"/>
+ <line x1="100" y1="228" x2="440" y2="228" stroke="#8b6a4a" stroke-width="5"/>
+ <g id="w6b" style="transition:transform 1.4s var(--spring),opacity .6s;transform:translateY(70px);opacity:0"><line x1="100" y1="236" x2="440" y2="236" stroke="#8b6a4a" stroke-width="5"/></g>
+ <g id="tw6" class="fd"><line x1="100" y1="232" x2="440" y2="232" stroke="url(#twist)" stroke-width="13" opacity=".55"/></g>
+ <text id="t6" x="270" y="275" text-anchor="middle" class="sv-a">سلك نيكل كروم واحد (A)</text>`;
+ $('#f6').innerHTML=svg(540,300,s,'دائرة مساحة المقطع');
+ const F=Flow($('#g6'),'M104,50 L40,50 L40,230 L500,230 L500,50 L116,50');
+ const S={two:0,c:0};
+ const up=()=>{const R=S.two?4:8,I=S.c?6/(4+R):0,b=clamp((I/1)**2*1.15,0,1);F.set(I*1.4);setLamp('L6',b);setMeter('m6A',I/1);setSw('sw6',S.c);
+  $('#r6A').textContent=S.two?'2A':'A';cnt($('#r6R'),R,0);cnt($('#r6I'),I,2);cnt($('#r6B'),Math.round(b*100),0);
+  $('#w6b').style.transform=S.two?'translateY(0)':'translateY(70px)';$('#w6b').style.opacity=S.two?1:0;$('#tw6').classList.toggle('on',!!S.two);$('#t6').textContent=S.two?'سلكان مجدولان: مساحة المقطع 2A':'سلك نيكل كروم واحد (A)'};
+ const St=Stepper('st6',4,i=>{on('#f6 .wd');S.two=i>=2?1:0;S.c=(i===1||i===3)?1:0;up()});St.wait=3200;
+ up();later(()=>St.go(0),400);
+}});
+
+/* ---------- 7 material ---------- */
+L.push({u:2,pg:'ص 65',en:'Material',ar:'العوامل: 4- نوع مادة الموصل',quiz:'l7',
+tx:()=>B(P_('<b style="color:#2f8f3a">4- نوع مادة الموصل:</b> المقاومة خاصية فيزيائية للمادة، فمقاومة سلك من الحديد أكبر من مقاومة سلك من الفضة مماثل له في الطول ومساحة المقطع العرضي وبدرجة الحرارة نفسها. لاحظ الشكل (31).'))
+ +B(P_('في الشكل تتحرك الإلكترونات (النقاط الحمراء) خلال كل سلك، وتصطدم بذرات المادة. لاحظ أن الإلكترونات في الحديد تُعاق أكثر، فيعبر عدد أقل منها في الزمن نفسه.'))
+ +B(H('نستنتج مما سبق')+`<div class="box gr">المقاومة ∝ ${frac('طول الموصل','مساحة المقطع العرضي')}</div><div class="box pk"><span class="eq" style="font-size:22px">R ∝ </span>${frac('<span class="eq">L</span>','<span class="eq">A</span>')}</div>`+P_('بثبوت نوع المادة ودرجة الحرارة.'))
+ +B(H('مستكشف العوامل')+P_('غيّر الطول ومساحة المقطع ونوع المادة تحت الشكل، وراقب المقاومة. ضاعف الطول ← تتضاعف المقاومة. ضاعف المقطع ← تنتصف المقاومة.'))
+ +B(`<div class="dyk"><h5>هل تعلم؟</h5><p>توجد داخل خزان الوقود للمركبات عوامة تعمل على تغيير مقدار المقاومة التي تتحكم في مقدار التيار المنساب في مقياس الوقود. عندما يكون مستوى الوقود مرتفعاً يسري تيار أكبر مسبباً انحرافاً أكبر لمؤشر مقياس الوقود، والعكس صحيح.</p></div><div class="gp" id="fuel" style="border:1px solid var(--rule)"></div><div class="ctrl" style="border:1px solid var(--rule);border-top:0"><label for="fl">كمية الوقود <input type="range" id="fl" min="0" max="100" value="70"><span class="num" id="flv">70%</span></label></div>`),
+fx:()=>fig('f7','fig. 31 — سلك حديد وسلك فضة متماثلان في الطول والمقطع ودرجة الحرارة')+`<div class="figbox gp" id="f7b"></div><div class="ctrl"><label for="L7">الطول <input type="range" id="L7" min="1" max="4" step="1" value="2"><span class="num" id="L7v">2L</span></label><label for="A7">المقطع <input type="range" id="A7" min="1" max="4" step="1" value="1"><span class="num" id="A7v">1A</span></label><label>المادة ${seg('m7',[[0,'نيكل كروم'],[1,'حديد'],[2,'فضة']])}</label></div>`+reads([['L ÷ A','r7r'],['مقاومة السلك (Ω)','r7R'],['التيار (A)','r7I']])+`<div class="note">نسب المقاومة (فضة 1، حديد 6، نيكل كروم 65) تقريبية ومضافة للتوضيح؛ بطارية 6V ومصباح 5Ω.</div>`,
+init(){
+ const bars=[{n:'Iron · حديد',y:70,p:2.6,c:'#9a9690'},{n:'Silver · فضة',y:190,p:.45,c:'#d9d9dc'}];
+ let s='';bars.forEach((b,k)=>{s+=`<text x="60" y="${b.y-42}" class="sv-m">${b.n}</text><rect x="60" y="${b.y-30}" width="420" height="60" rx="4" fill="${b.c}" stroke="${SEP}"/><rect x="60" y="${b.y-30}" width="420" height="60" fill="url(#hatch)" opacity=".3"/>`;
+  for(let i=0;i<14;i++)for(let j=0;j<3;j++)s+=`<circle cx="${78+i*30+(j%2)*15}" cy="${b.y-18+j*18}" r="${k?4:5.2}" fill="${k?'#b8b8be':'#6e6862'}" stroke="${SEP}" stroke-width=".5"/>`;
+  s+=`<g id="el${k}"></g><text x="490" y="${b.y+5}" class="sv-r" id="ct${k}">0</text>`});
+ s+=`<text x="490" y="20" class="sv-m">passes</text><text x="270" y="258" text-anchor="middle" class="sv-a">R<tspan class="eq"> (حديد) </tspan>&gt; R<tspan> (فضة)</tspan></text>`;
+ $('#f7').innerHTML=svg(540,270,s,'إلكترونات في سلكي حديد وفضة');
+ bars.forEach((b,k)=>{const g=$('#el'+k),E=[];let cntv=0;for(let i=0;i<9;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',3.4);c.setAttribute('fill','#c0392b');g.appendChild(c);E.push({c,x:60+Math.random()*420,y:b.y-24+Math.random()*48,sl:0})}
+  tick(dt=>{E.forEach(e=>{if(e.sl>0)e.sl-=dt;else if(Math.random()<b.p*dt){e.sl=.35;e.y=clamp(e.y+(Math.random()-.5)*16,b.y-26,b.y+26)}const v=RM?0:(e.sl>0?-14:120);e.x+=v*dt;if(e.x>480){e.x=60;cntv++;$('#ct'+k).textContent=cntv}if(e.x<60)e.x=60;
+   e.c.setAttribute('cx',e.x.toFixed(1));e.c.setAttribute('cy',(e.y+(e.sl>0?Math.sin(e.sl*60)*2:0)).toFixed(1));e.c.setAttribute('fill',e.sl>0?'#151515':'#c0392b')})})});
+ // explorer wire
+ const RHO=[65,6,1],COL=['#b07a4a','#8f8a84','#cfcfd4'],S={L:2,A:1,m:0};
+ const up=()=>{const Rw=5/65*RHO[S.m]*S.L/S.A,I=6/(5+Rw),b=clamp((I/1.2)**2,0,1),len=90*S.L,d=6+6*S.A;
+  $('#f7b').innerHTML=svg(540,120,`${cyl(40,60,len,d,COL[S.m])}<line x1="40" y1="${60+d/2+14}" x2="${40+len}" y2="${60+d/2+14}" stroke="#c0392b" marker-start="url(#arr)" marker-end="url(#arr)"/><text x="${40+len/2}" y="${60+d/2+30}" text-anchor="middle" class="sv-r">${S.L}L</text><text x="${40+len+12}" y="${64}" class="sv-r">${S.A}A</text>`,'السلك');
+  $('#L7v').textContent=S.L+'L';$('#A7v').textContent=S.A+'A';$('#r7r').textContent=fmt(S.L/S.A,2);cnt($('#r7R'),Rw,2);cnt($('#r7I'),I,2)};
+ $('#L7').addEventListener('input',e=>{S.L=+e.target.value;up()});$('#A7').addEventListener('input',e=>{S.A=+e.target.value;up()});ON.m7=v=>{S.m=+v;up()};setSeg('m7',0);up();
+ // fuel gauge
+ const fs=`<rect x="20" y="40" width="170" height="120" rx="8" fill="#fff" stroke="${SEP}" stroke-width="1.4"/><rect id="fq" x="22" y="100" width="166" height="58" fill="#e9b04a" opacity=".75" style="transition:all .5s"/>
+ <text x="105" y="34" text-anchor="middle" class="sv-a">خزان الوقود</text>
+ <g id="farm" style="transform-origin:170px 52px;transition:transform .5s var(--ease)"><line x1="170" y1="52" x2="70" y2="52" stroke="#151515" stroke-width="2"/><circle cx="70" cy="52" r="10" fill="#f7f2e6" stroke="#151515"/><text x="70" y="56" text-anchor="middle" font-size="8" font-family="Inter Tight">float</text></g>
+ <circle cx="170" cy="52" r="4" fill="#151515"/>
+ ${zigV(230,40,150,7,6)}<text x="230" y="172" text-anchor="middle" class="sv-a" font-size="11">مقاومة متغيرة</text>
+ <g id="fw" style="transition:transform .5s var(--ease)"><path d="M250,95 l-12,0" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arr)"/></g>
+ ${wire('M230,40 L230,20 L330,20')}${wire('M250,95 L270,95 L270,150 L330,150')}
+ <path d="M340,120 A60,60 0 0 1 460,120" fill="none" stroke="${SEP}" stroke-width="2"/><text x="338" y="138" class="sv-b" font-size="16">E</text><text x="452" y="138" class="sv-b" font-size="16">F</text>
+ <g id="fn" style="transform-origin:400px 120px;transition:transform .7s var(--spring)"><line x1="400" y1="120" x2="400" y2="70" stroke="#c0392b" stroke-width="2.4"/></g><circle cx="400" cy="120" r="5" fill="#151515"/><text x="400" y="160" text-anchor="middle" class="sv-a">مقياس الوقود</text><g id="gfl"></g>`;
+ $('#fuel').innerHTML=svg(480,180,fs,'مقياس الوقود');const FF=Flow($('#gfl'),'M330,20 L230,20 L230,95 L270,95 L270,150 L330,150',{gap:18,r:2.4,k:60});
+ const fu=()=>{const f=+$('#fl').value/100;$('#flv').textContent=Math.round(f*100)+'%';const top=158-f*116;$('#fq').setAttribute('y',top);$('#fq').setAttribute('height',158-top);
+  const ang=-35+65*f;$('#farm').style.transform=`rotate(${ang}deg)`;$('#fw').style.transform=`translateY(${(1-f)*50-25}px)`;$('#fn').style.transform=`rotate(${-70+140*f}deg)`;FF.set(.15+f)};
+ $('#fl').addEventListener('input',fu);fu();
+}});
+
+/* ---------- 8 series ---------- */
+L.push({u:3,pg:'ص 66',en:'Series',ar:'1- ربط المقاومات على التوالي',quiz:'l8',
+tx:()=>B(P_(`تُربط المقاومات في الدوائر الكهربائية بطريقتين هما: الربط على التوالي، والربط على التوازي.`))
+ +B(P_(`<b style="color:#2f8f3a">1- ربط المقاومات على التوالي:</b> عند ربط المقاومتين R₁ و R₂ إحداهما تلو الأخرى، يتوفر <b>مسرب واحد</b> لانسياب التيار الكهربائي. لاحظ الشكل (32). ففي هذا النوع من الربط يكون:`))
+ +B(`<div class="der" style="opacity:1"><div class="on">I = I₁ = I₂ <span class="c">……(1)  التيار متساوٍ في جميع المقاومات</span></div><div class="on">V<sub>total</sub> = V₁ + V₂ <span class="c">……(2)</span></div></div>`+P_('إذ إن: V₁ فرق الجهد على طرفي المقاومة الأولى، و V₂ فرق الجهد على طرفي المقاومة الثانية، و V<sub>total</sub> فرق الجهد الكلي بين طرفي المجموعة.'))
+ +B(H('اشتقاق المقاومة المكافئة خطوة بخطوة')+`<div class="der" id="d8"><div>V<sub>total</sub> = V₁ + V₂</div><div class="c">من قانون أوم: V = I × R</div><div>I × R<sub>eq</sub> = I₁ × R₁ + I₂ × R₂</div><div>وبما أن I = I₁ = I₂ :</div><div><span class="x">I</span> × R<sub>eq</sub> = <span class="x">I</span> × R₁ + <span class="x">I</span> × R₂</div><div><b>R<sub>eq</sub> = R₁ + R₂ ……(3)</b></div></div><div class="stc"><button class="btn solid" data-der="d8">الخطوة التالية</button><button class="btn" data-der="d8" data-a="all">اعرض الكل</button></div>`)
+ +B(concl(`المقاومة ${gl('req','المكافئة')} لمجموعة مقاومات مربوطة على التوالي تساوي مجموع تلك المقاومات، وهي أكبر من أكبر مقاومة في المجموعة.`)),
+fx:()=>fig('f8','fig. 32 — مقاومتان مربوطتان على التوالي')+`<div class="act-b" style="padding:12px 20px">${stepsL(['مقاومتان حقيقيتان مربوطتان إحداهما تلو الأخرى مع بطارية.','المخطط الكهربائي: التيار نفسه I يمر في R₁ ثم في R₂، أي I = I₁ = I₂.','فرق الجهد الكلي يتوزع على المقاومتين: V<sub>total</sub> = V₁ + V₂.','المقاومة المكافئة R<sub>eq</sub> = R₁ + R₂ تحل محل المقاومتين وتعطي التيار نفسه.'],'st8')}</div>
+ <div class="ctrl"><label for="r81">R₁ <input type="range" id="r81" min="1" max="12" value="4"><span class="num" id="r81v"></span></label><label for="r82">R₂ <input type="range" id="r82" min="1" max="12" value="8"><span class="num" id="r82v"></span></label><label for="v8">V <input type="range" id="v8" min="1" max="24" value="12"><span class="num" id="v8v"></span></label></div>`+reads([['R<sub>eq</sub> (Ω)','r8R'],['I (A)','r8I'],['V₁ (V)','r8a'],['V₂ (V)','r8b']])+`<div class="bars"><div class="r"><span>توزيع الجهد</span><span class="t" style="height:22px"><i id="b8a" class="s"></i><i id="b8b" style="left:auto;right:0"></i></span><span id="b8t"></span></div></div>`,
+init(){
+ const s=`${wire('M60,164 L60,70 L150,70')}${wire('M250,70 L320,70')}${wire('M420,70 L500,70 L500,270 L60,270 L60,176')}<g id="g8"></g>
+ ${battV(60,170)}<text x="96" y="210" class="sv-a">البطارية</text>
+ <g id="real8" class="fd on">${resImg(200,70,76)}${resImg(370,70,76,['#2b211b','#b3412e','#7a4a2a','#c9a24a'])}</g>
+ <g id="sch8" class="fd"><rect x="150" y="58" width="100" height="24" fill="#f4f1ea"/><rect x="320" y="58" width="100" height="24" fill="#f4f1ea"/>${zig(150,250,70)}${zig(320,420,70)}<text x="200" y="104" text-anchor="middle" class="sv-m" id="t8a">R₁</text><text x="370" y="104" text-anchor="middle" class="sv-m" id="t8b">R₂</text>
+  <text x="115" y="60" class="sv-r">I</text><text x="282" y="60" class="sv-r" text-anchor="middle">I₁ = I₂</text><text x="460" y="60" class="sv-r">I</text></g>
+ <g id="br8" class="fd"><path d="M150,40 v-10 h100 v10 M320,40 v-10 h100 v10" fill="none" stroke="#c0392b"/><text x="200" y="22" text-anchor="middle" class="sv-r" id="t8v1">V₁</text><text x="370" y="22" text-anchor="middle" class="sv-r" id="t8v2">V₂</text>
+  <path d="M150,300 v10 h270 v-10" fill="none" stroke="#151515"/><text x="285" y="328" text-anchor="middle" class="sv-s" id="t8vt">V<tspan font-size="11">total</tspan> = V₁ + V₂</text></g>
+ <g id="eq8" class="pp"><rect x="150" y="52" width="270" height="36" fill="#151515"/><text x="285" y="76" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="17" fill="#fff" id="t8eq">Req = R₁ + R₂</text></g>`;
+ $('#f8').innerHTML=svg(540,340,s,'مقاومتان على التوالي');
+ const F=Flow($('#g8'),'M60,164 L60,70 L500,70 L500,270 L60,270 L60,176');
+ const S={R1:4,R2:8,V:12,st:0};
+ const up=()=>{const Req=S.R1+S.R2,I=S.V/Req,V1=I*S.R1,V2=I*S.R2;F.set(clamp(I/2,.1,1.6));
+  $('#r81v').textContent=S.R1+' Ω';$('#r82v').textContent=S.R2+' Ω';$('#v8v').textContent=S.V+' V';cnt($('#r8R'),Req,1);cnt($('#r8I'),I,2);cnt($('#r8a'),V1,2);cnt($('#r8b'),V2,2);
+  $('#b8a').style.width=(V1/S.V*100)+'%';$('#b8b').style.width=(V2/S.V*100)+'%';$('#b8t').textContent=S.V+' V';
+  $('#t8a').textContent=`R₁ = ${S.R1}Ω`;$('#t8b').textContent=`R₂ = ${S.R2}Ω`;$('#t8v1').textContent=`V₁ = ${fmt(V1,1)}V`;$('#t8v2').textContent=`V₂ = ${fmt(V2,1)}V`;$('#t8eq').textContent=`Req = ${S.R1} + ${S.R2} = ${Req} Ω`};
+ const St=Stepper('st8',4,i=>{$('#real8').classList.toggle('on',i===0);$('#sch8').classList.toggle('on',i>=1&&i<3||i===3&&false);$('#sch8').classList.toggle('on',i===1||i===2);$('#br8').classList.toggle('on',i>=2);$('#eq8').classList.toggle('on',i===3)});St.wait=3000;
+ ['r81','r82','v8'].forEach((id,k)=>$('#'+id).addEventListener('input',e=>{S[['R1','R2','V'][k]]=+e.target.value;up()}));
+ up();later(()=>St.go(0),300);
+}});
+
+/* ---------- 9 activity: lamps in series ---------- */
+L.push({u:3,pg:'ص 67',en:'Lamps in series',ar:'نشاط: ربط المصابيح على التوالي',quiz:'l9',
+tx:()=>B(act('ربط المصابيح الكهربائية على التوالي',`<b>أدوات النشاط:</b>${tools(['ثلاثة مصابيح كهربائية صغيرة متماثلة (a ، b ، c)','بطارية','أسلاك توصيل','مفتاح كهربائي'])}<b style="display:block;margin-top:12px">الخطوات:</b>
+ ${stepsL(['نربط المصباح (a) مع البطارية والمفتاح على التوالي.','نغلق المفتاح، نلاحظ توهج المصباح (a).','نفتح المفتاح، ثم نربط المصباح (b) على التوالي مع المصباح (a) في الدائرة.','نغلق المفتاح، نلاحظ أن توهج المصباحين متساوٍ، لكنه أقل من توهج المصباح (a) عندما كان وحده في الدائرة.','نفتح المفتاح، ونربط المصباح الثالث (c) على التوالي مع المصباحين (a) و (b).','نغلق المفتاح، نلاحظ أن توهج المصابيح الثلاثة متساوٍ، لكنه أقل من توهجها في الحالة السابقة.','نرفع أحد المصابيح من الدائرة (أو نفترض تلفه)، نلاحظ انطفاء المصابيح الأخرى.'],'st9')}`))
+ +B(concl('عند ربط المصابيح على التوالي: يكون التيار المنساب فيها متساوياً فتتوهج بالمقدار نفسه، ويقل توهجها كلما ازداد عددها لازدياد المقاومة المكافئة ونقصان تيار الدائرة. وعند تلف أحدها أو رفعه تنطفئ جميعها، لأن التيار ينساب في مسرب واحد فتصبح الدائرة مفتوحة.')),
+fx:()=>fig('f9','fig. 33 — المصابيح على التوالي')+reads([['عدد المصابيح','r9n'],['R<sub>eq</sub> (Ω)','r9R'],['التيار (A)','r9I'],['توهج كل مصباح','r9B']])+`<div class="note">بطارية 6V ومصابيح متماثلة مقاومة كلٍّ منها 4Ω: قيم توضيحية مضافة. التوهج يتناسب مع مربع التيار.</div>`,
+init(){
+ const X=[200,310,420];
+ const s=`${wire('M60,164 L60,80 L500,80 L500,270 L320,270')}${wire('M270,270 L60,270 L60,176')}<g id="g9"></g>
+ <rect id="gap9" x="296" y="72" width="28" height="16" fill="#f4f1ea" style="opacity:0;transition:opacity .3s"/>
+ ${battV(60,170)}<text x="96" y="210" class="sv-a">البطارية</text>${sw(270,320,270,'sw9')}<text x="295" y="298" text-anchor="middle" class="sv-a">المفتاح</text>
+ ${X.map((x,i)=>`<g id="w9${i}" class="pp" style="transition-delay:.1s"><g id="mv9${i}" style="transition:transform .8s var(--spring)">${lamp(x,56,'L9'+i)}<text x="${x}" y="22" text-anchor="middle" class="sv-b" font-size="16">${'abc'[i]}</text></g></g>`).join('')}`;
+ $('#f9').innerHTML=svg(540,310,s,'مصابيح على التوالي');
+ const F=Flow($('#g9'),'M60,164 L60,80 L500,80 L500,270 L60,270 L60,176');
+ const st=[[1,0,0],[1,1,0],[2,0,0],[2,1,0],[3,0,0],[3,1,0],[3,1,1]];
+ const St=Stepper('st9',7,i=>{const[n,c,br]=st[i];const I=c&&!br?6/(4*n):0,lv=I?[.95,.32,.13][n-1]:0;
+  for(let k=0;k<3;k++){$('#w9'+k).classList.toggle('on',k<n);setLamp('L9'+k,k<n?lv:0)}
+  $('#mv91').style.transform=br?'translate(0,-34px) rotate(-12deg)':'none';$('#gap9').style.opacity=br?1:0;setSw('sw9',c);F.set(I/1.2);
+  $('#r9n').textContent=n;cnt($('#r9R'),4*n,0);cnt($('#r9I'),I,2);$('#r9B').textContent=I?['كامل','¼','⅑'][n-1]:'منطفئ'});St.wait=2600;
+ later(()=>St.go(0),300);
+}});
+
+/* ---------- 10 parallel ---------- */
+L.push({u:3,pg:'ص 68',en:'Parallel',ar:'2- ربط المقاومات على التوازي',quiz:'l10',
+tx:()=>B(P_(`<b style="color:#2f8f3a">2- ربط المقاومات على التوازي:</b> عند ربط المقاومتين R₁ و R₂ على التوازي يتوفر <b>عدة مسارب</b> لانسياب التيار الكهربائي، ويكون فرق الجهد على طرفي كل مقاومة مساوياً لفرق الجهد الكلي بين طرفي المجموعة. لاحظ الشكل (34). ففي هذا النوع من الربط يكون:`))
+ +B(`<div class="der"><div class="on">V = V₁ = V₂ <span class="c">……(1)</span></div><div class="on">I<sub>total</sub> = I₁ + I₂ <span class="c">……(2)  التيار الكلي يساوي مجموع تيارات الفروع</span></div></div>`)
+ +B(H('اشتقاق المقاومة المكافئة خطوة بخطوة')+`<div class="der" id="d10"><div>I<sub>total</sub> = I₁ + I₂</div><div class="c">من قانون أوم: I = V ÷ R</div><div>V ÷ R<sub>eq</sub> = V₁ ÷ R₁ + V₂ ÷ R₂</div><div>وبما أن V = V₁ = V₂ ، نقسم الطرفين على V :</div><div><span class="x">V</span>/R<sub>eq</sub> = <span class="x">V</span>/R₁ + <span class="x">V</span>/R₂</div><div><b>1/R<sub>eq</sub> = 1/R₁ + 1/R₂ ……(3)</b></div></div><div class="stc"><button class="btn solid" data-der="d10">الخطوة التالية</button><button class="btn" data-der="d10" data-a="all">اعرض الكل</button></div>`)
+ +B(concl('مقلوب المقاومة المكافئة لمجموعة مقاومات مربوطة على التوازي يساوي مجموع مقلوبات تلك المقاومات، وتكون المقاومة المكافئة أصغر من أصغر مقاومة في المجموعة.'))
+ +B(H('جرّب')+P_('حرّك منزلقي R₁ و R₂ في الشكل. التيار يتوزع بين الفرعين: الفرع ذو المقاومة الأصغر يمر فيه تيار أكبر، والتيار الكلي يساوي مجموعهما دائماً.')),
+fx:()=>fig('f10','fig. 34 — مقاومتان على التوازي (فرق الجهد 12V قيمة توضيحية)')+`<div class="ctrl"><label for="r101">R₁ <input type="range" id="r101" min="2" max="24" value="6"><span class="num" id="r101v"></span></label><label for="r102">R₂ <input type="range" id="r102" min="2" max="24" value="12"><span class="num" id="r102v"></span></label></div>`+reads([['I₁ (A)','r10a'],['I₂ (A)','r10b'],['I الكلي (A)','r10I'],['R<sub>eq</sub> (Ω)','r10R']])+`<div class="bars"><div class="r"><span>I₁</span><span class="t"><i id="b10a" class="s"></i></span><span id="b10at"></span></div><div class="r"><span>I₂</span><span class="t"><i id="b10b" class="s"></i></span><span id="b10bt"></span></div><div class="r"><span>I = I₁ + I₂</span><span class="t"><i id="b10I"></i></span><span id="b10It"></span></div></div>`,
+init(){
+ const s=`${wire('M60,164 L60,60 L420,60 L420,120')}${wire('M260,60 L260,120')}${wire('M260,240 L260,280 M420,240 L420,280')}${wire('M420,280 L60,280 L60,176')}<g id="g10"></g>
+ ${battV(60,170)}<text x="96" y="210" class="sv-a">V = 12 V</text>${dot(260,60)}${dot(260,280)}
+ <rect x="248" y="120" width="24" height="120" fill="#f4f1ea"/>${zigV(260,120,240,9,6)}<rect x="408" y="120" width="24" height="120" fill="#f4f1ea"/>${zigV(420,120,240,9,6)}
+ <text x="230" y="185" text-anchor="end" class="sv-m" id="t10a">R₁</text><text x="390" y="185" text-anchor="end" class="sv-m" id="t10b">R₂</text>
+ ${meter(160,60,'A','m10',18)}<text x="160" y="35" text-anchor="middle" class="sv-r" id="t10I">I</text><text x="285" y="105" class="sv-r" id="t10i1">I₁</text><text x="445" y="105" class="sv-r" id="t10i2">I₂</text>
+ <path d="M490,120 v-6 h0 M480,120 h10 v120 h-10" fill="none" stroke="#151515"/><text x="498" y="185" class="sv-s" font-size="12">V₁ = V₂ = V</text>`;
+ $('#f10').innerHTML=svg(600,310,s,'مقاومتان على التوازي');
+ const g=$('#g10'),Fa=Flow(g,'M60,164 L60,60 L260,60 L260,280 L60,280 L60,176',{gap:26}),Fb=Flow(g,'M60,164 L60,60 L420,60 L420,280 L60,280 L60,176',{gap:26});
+ const S={R1:6,R2:12};
+ const up=()=>{const V=12,I1=V/S.R1,I2=V/S.R2,I=I1+I2,Req=1/(1/S.R1+1/S.R2);Fa.set(I1/3);Fb.set(I2/3);setMeter('m10',I/12);
+  $('#r101v').textContent=S.R1+' Ω';$('#r102v').textContent=S.R2+' Ω';cnt($('#r10a'),I1,2);cnt($('#r10b'),I2,2);cnt($('#r10I'),I,2);cnt($('#r10R'),Req,2);
+  $('#t10a').textContent=`R₁ = ${S.R1}Ω`;$('#t10b').textContent=`R₂ = ${S.R2}Ω`;$('#t10i1').textContent=`I₁ = ${fmt(I1,2)}A`;$('#t10i2').textContent=`I₂ = ${fmt(I2,2)}A`;$('#t10I').textContent=`I = ${fmt(I,2)}A`;
+  $('#b10a').style.width=I1/12*100+'%';$('#b10b').style.width=I2/12*100+'%';$('#b10I').style.width=I/12*100+'%';$('#b10at').textContent=fmt(I1,2)+' A';$('#b10bt').textContent=fmt(I2,2)+' A';$('#b10It').textContent=fmt(I,2)+' A'};
+ ['r101','r102'].forEach((id,k)=>$('#'+id).addEventListener('input',e=>{S[k?'R2':'R1']=+e.target.value;up()}));up();
+}});
+
+/* ---------- 11 activity: lamps in parallel ---------- */
+L.push({u:3,pg:'ص 69',en:'Lamps in parallel',ar:'نشاط: ربط المصابيح على التوازي',quiz:'l11',
+tx:()=>B(act('ربط المصابيح الكهربائية على التوازي',`<b>أدوات النشاط:</b>${tools(['ثلاثة مصابيح كهربائية صغيرة متماثلة (a ، b ، c)','بطارية','أسلاك توصيل','مفتاح كهربائي','أميتر'])}<b style="display:block;margin-top:12px">الخطوات:</b>
+ ${stepsL(['نربط المصباح (a) مع البطارية والمفتاح، نغلق المفتاح ونلاحظ توهج المصباح.','نفتح المفتاح، ثم نربط المصباح (b) على التوازي مع المصباح (a).','نغلق المفتاح، نلاحظ أن توهج كل من المصباحين يساوي توهج المصباح (a) عندما كان وحده في الدائرة.','نفتح المفتاح، ونربط المصباح (c) على التوازي مع المصباحين (a) و (b).','نغلق المفتاح، نلاحظ أن توهج المصابيح الثلاثة متساوٍ ويساوي توهج المصباح الواحد، بينما ازدادت قراءة الأميتر (التيار الرئيسي).','نرفع أحد المصابيح من الدائرة، نلاحظ أن المصباحين الآخرين يبقيان متوهجين.'],'st11')}`))
+ +B(concl('عند ربط المصابيح على التوازي: يكون فرق الجهد على طرفي كل مصباح متساوياً ومساوياً لفرق جهد المصدر، فيبقى توهج كل منها كما هو. والتيار الرئيسي يساوي مجموع تيارات الفروع، ويزداد بازدياد عدد المصابيح لأن المقاومة المكافئة تقل. وتلف أحد المصابيح لا يؤثر في الأخرى لتوفر عدة مسارب للتيار.')),
+fx:()=>fig('f11','fig. 35 — المصابيح على التوازي')+reads([['عدد الفروع','r11n'],['R<sub>eq</sub> (Ω)','r11R'],['التيار الرئيسي (A)','r11I'],['توهج كل مصباح','r11B']])+`<div class="note">بطارية 6V ومصابيح 4Ω: قيم توضيحية مضافة.</div>`,
+init(){
+ const X=[220,330,440];
+ const br=(x,i)=>`<g id="b11${i}" class="pp"><path class="w" d="M${x},60 L${x},150 M${x},194 L${x},280"/>${dot(x,60)}${dot(x,280)}<g id="mv11${i}" style="transition:transform .8s var(--spring)">${lamp(x,170,'L11'+i)}<text x="${x+24}" y="160" class="sv-b" font-size="16">${'abc'[i]}</text></g><rect id="gp11${i}" x="${x-8}" y="196" width="16" height="12" fill="#f4f1ea" style="opacity:0"/></g>`;
+ const s=`${wire('M60,164 L60,60 L440,60')}${wire('M440,280 L170,280 M120,280 L60,280 L60,176')}<g id="g11"></g>${battV(60,170)}<text x="96" y="210" class="sv-a">البطارية</text>
+ ${sw(120,170,280,'sw11')}<text x="145" y="306" text-anchor="middle" class="sv-a">المفتاح</text>${meter(140,60,'A','m11',18)}<text x="140" y="34" text-anchor="middle" class="sv-r" id="t11I"></text>${X.map(br).join('')}`;
+ $('#f11').innerHTML=svg(540,320,s,'مصابيح على التوازي');
+ const g=$('#g11'),FL=X.map(x=>Flow(g,`M60,164 L60,60 L${x},60 L${x},280 L60,280 L60,176`,{gap:30}));
+ const st=[[1,1,0],[2,0,0],[2,1,0],[3,0,0],[3,1,0],[3,1,1]];
+ const St=Stepper('st11',6,i=>{const[n,c,rm]=st[i];let act=0;
+  for(let k=0;k<3;k++){const has=k<n,lit=has&&c&&!(rm&&k===1);$('#b11'+k).classList.toggle('on',has);setLamp('L11'+k,lit?.95:0);FL[k].set(lit?.9:0);if(lit)act++}
+  $('#mv111').style.transform=rm?'translate(30px,-20px) rotate(14deg)':'none';$('#gp111').style.opacity=rm?1:0;setSw('sw11',c);
+  const I=act*1.5;setMeter('m11',I/4.5);$('#t11I').textContent=c?`I = ${fmt(I,1)} A`:'';$('#r11n').textContent=rm?'3 (واحد مرفوع)':n;cnt($('#r11R'),act?4/act:0,2);cnt($('#r11I'),I,2);$('#r11B').textContent=c?'كامل (نفسه)':'منطفئ'});St.wait=2600;
+ later(()=>St.go(0),300);
+}});
+
+/* ---------- 12 comparison ---------- */
+L.push({u:3,pg:'ص 70',en:'Compare',ar:'مقارنة بين ربط المصابيح على التوالي وعلى التوازي',quiz:'l12',
+tx:()=>B(P_('<b>في الربط على التوالي:</b> عند عطب (تلف) أحد المصابيح أو رفعه من الدائرة تنطفئ جميع المصابيح الأخرى، لأن التيار ينساب نفسه من مصباح إلى آخر، أي يوجد <b>مسرب واحد</b> لحركة الشحنات. لاحظ الشكل (36).'))
+ +B(P_('<b>في الربط على التوازي:</b> عند عطب أحد المصابيح تبقى بقية المصابيح متوهجة، لأن انسياب التيار يتوقف فقط في فرع المصباح التالف؛ فكل المصابيح متصلة مباشرة بالمصدر، أي توجد <b>عدة مسارب</b> لحركة الشحنات. لاحظ الشكل (37).'))
+ +B(`<div class="def">لذا فإن معظم الدوائر الكهربائية، وجميع الأجهزة الكهربائية المنزلية، تُربط على التوازي.</div>`)
+ +B(H('صنّف كل عبارة: توالي أم توازي؟')+`<div class="cls" id="cls"></div><div class="msg" id="clsmsg"></div>`),
+fx:()=>fig('f12a','fig. 36 — على التوالي · انقر أي مصباح لتعطيله أو إصلاحه')+fig('f12b','fig. 37 — على التوازي · انقر أي مصباح لتعطيله أو إصلاحه')+fig('f12c','تطبيق: الأجهزة المنزلية مربوطة على التوازي · اضغط على مفتاح أي جهاز'),
+init(){
+ const X=[160,270,380],S={s:[0,0,0],p:[0,0,0],h:[1,1,1]};
+ $('#f12a').innerHTML=svg(540,200,`${wire('M60,104 L60,60 L480,60 L480,170 L60,170 L60,116')}<g id="g12a"></g>${battV(60,110)}${X.map((x,i)=>lamp(x,36,'S12'+i,{cls:'click',attr:`data-k="s" data-i="${i}"`})).join('')}<text x="270" y="195" text-anchor="middle" class="sv-a" id="t12a"></text>`,'توالي');
+ const fa=Flow($('#g12a'),'M60,104 L60,60 L480,60 L480,170 L60,170 L60,116');
+ const brp=(x,i)=>`<path class="w" d="M${x},40 L${x},86 M${x},128 L${x},170"/>${dot(x,40)}${dot(x,170)}${lamp(x,106,'P12'+i,{cls:'click',attr:`data-k="p" data-i="${i}"`})}`;
+ $('#f12b').innerHTML=svg(540,225,`${wire('M60,94 L60,40 L380,40')}${wire('M380,170 L60,170 L60,106')}<g id="g12b"></g>${battV(60,100)}${X.map(brp).join('')}<text x="270" y="210" text-anchor="middle" class="sv-a" id="t12b"></text>`,'توازي');
+ const gb=$('#g12b'),fb=X.map(x=>Flow(gb,`M60,94 L60,40 L${x},40 L${x},170 L60,170 L60,106`,{gap:30}));
+ const AP=[['ثلاجة',150],['مصباح',270],['تلفاز',390]];
+ $('#f12c').innerHTML=svg(540,210,`<path d="M40,30 L500,30" stroke="#c0392b" stroke-width="2.5"/><path d="M40,180 L500,180" stroke="#151515" stroke-width="2.5"/><text x="30" y="34" text-anchor="end" class="sv-r">L</text><text x="30" y="184" text-anchor="end" class="sv-s">N</text><text x="505" y="110" class="sv-a" font-size="11">مصدر المنزل</text><g id="g12c"></g>
+ ${AP.map(([n,x],i)=>`<path class="w" d="M${x},30 L${x},60 M${x},150 L${x},180"/>${dot(x,30)}${dot(x,180)}<g class="hb" data-i="${i}" style="cursor:pointer"><rect x="${x-40}" y="60" width="80" height="90" rx="6" fill="#fff" stroke="${SEP}"/><text x="${x}" y="100" text-anchor="middle" class="sv-a">${n}</text><rect id="hs${i}" x="${x-14}" y="114" width="28" height="22" rx="3" fill="#3d6b1f" style="transition:fill .3s"/><text id="ht${i}" x="${x}" y="129" text-anchor="middle" font-size="10" font-family="Inter Tight" fill="#fff">ON</text></g>`).join('')}`,'المنزل');
+ const gc=$('#g12c'),fc=AP.map(([n,x])=>Flow(gc,`M40,30 L${x},30 L${x},180 L40,180`,{gap:28}));
+ const up=()=>{const sOk=S.s.every(b=>!b);X.forEach((x,i)=>{setLamp('S12'+i,sOk?.4:0,S.s[i]);setLamp('P12'+i,S.p[i]?0:.9,S.p[i]);fb[i].set(S.p[i]?0:.9)});fa.set(sOk?.5:0);
+  $('#t12a').textContent=sOk?'مسرب واحد: جميع المصابيح متوهجة':'الدائرة مفتوحة: انطفأت جميع المصابيح';$('#t12b').textContent=S.p.some(b=>b)?'الفروع الأخرى تبقى متوهجة':'عدة مسارب';
+  AP.forEach((a,i)=>{fc[i].set(S.h[i]?.8:0);$('#hs'+i).setAttribute('fill',S.h[i]?'#3d6b1f':'#8e8d89');$('#ht'+i).textContent=S.h[i]?'ON':'OFF'})};
+ $('#f12a').addEventListener('click',e=>{const l=e.target.closest('[data-k]');if(!l)return;S.s[+l.dataset.i]^=1;up()});
+ $('#f12b').addEventListener('click',e=>{const l=e.target.closest('[data-k]');if(!l)return;S.p[+l.dataset.i]^=1;up()});
+ $('#f12c').addEventListener('click',e=>{const l=e.target.closest('.hb');if(!l)return;S.h[+l.dataset.i]^=1;up()});
+ later(()=>{S.s[1]=1;S.p[1]=1;up()},2200);up();
+ // classify
+ const CL=[['التيار متساوٍ في جميع أجزاء الدائرة','s'],['فرق الجهد متساوٍ على جميع الفروع','p'],['<span class="eq">R<sub>eq</sub> = R₁ + R₂</span>','s'],['<span class="eq">1/R<sub>eq</sub> = 1/R₁ + 1/R₂</span>','p'],['يوجد مسرب واحد لحركة الشحنات','s'],['تلف مصباح لا يطفئ البقية','p'],['تقل المقاومة المكافئة بزيادة العدد','p'],['يقل توهج كل مصباح بزيادة عدد المصابيح','s'],['طريقة ربط الأجهزة المنزلية','p']];
+ $('#cls').innerHTML=CL.map(([t],i)=>`<div class="it" id="ci${i}"><span>${t}</span><span class="seg" data-ci="${i}"><button data-v="s">توالي</button><button data-v="p">توازي</button></span></div>`).join('');
+ let ok=new Set();$('#cls').addEventListener('click',e=>{const b=e.target.closest('[data-ci] button');if(!b)return;const i=+b.parentElement.dataset.ci,it=$('#ci'+i);
+  $$('button',b.parentElement).forEach(x=>x.setAttribute('aria-pressed',x===b));it.classList.remove('ok','no');void it.offsetWidth;
+  if(b.dataset.v===CL[i][1]){it.classList.add('ok');ok.add(i)}else{it.classList.add('no');ok.delete(i)}
+  const m=$('#clsmsg');m.className='msg '+(ok.size===CL.length?'ok':'');m.textContent=ok.size===CL.length?'ممتاز. صنّفت جميع العبارات بشكل صحيح.':`صحيح: ${ok.size} / ${CL.length}`});
+}});
+
+/* ---------- 13 worked example ---------- */
+const inp=(id,ans,lab,unit,tol)=>`${lab?`<span class="eq">${lab}</span>`:''}<input type="number" step="0.1" id="${id}" data-ans="${ans}" ${tol?`data-tol="${tol}"`:''} aria-label="${lab||id}">${unit?`<span class="num">${unit}</span>`:''}`;
+const chk=(ids,sol)=>`<button class="btn" data-chk="${ids}">تحقق</button><button class="btn" data-sol="${sol}">اعرض الحل</button><span class="msg" id="${ids.split(',')[0]}m"></span>`;
+const prob=(n,body)=>`<div class="blk" style="border-top:1px solid var(--rule);padding-top:14px"><h4><span class="lbl red">Q${n}</span>&nbsp;السؤال ${['','الأول','الثاني','الثالث'][n]}</h4>${body}</div>`;
+function parFig(id,V,R,labels){const n=R.length,X=xsFor(n,220,440);let s=`${wire(`M60,164 L60,60 L${X[n-1]},60`)}${wire(`M${X[n-1]},280 L60,280 L60,176`)}<g id="${id}g"></g>${battV(60,170)}<text x="96" y="210" class="sv-a">V = ${V} V</text>`;
+ X.forEach((x,i)=>{s+=`<path class="w" d="M${x},60 L${x},120 M${x},240 L${x},280"/>${dot(x,60)}${dot(x,280)}<rect x="${x-12}" y="120" width="24" height="120" fill="#f4f1ea"/>${zigV(x,120,240,9,6)}<text x="${x-16}" y="185" text-anchor="end" class="sv-m">${R[i]}Ω</text><text x="${x+8}" y="108" class="sv-r ${labels?'fd':''}" id="${id}i${i}">I${SUB[i]} = ${fmt(V/R[i],2)}A</text>`});
+ s+=`<g id="${id}eq" class="pp"><rect x="${X[0]-30}" y="160" width="${X[n-1]-X[0]+60}" height="40" fill="#151515"/><text x="${(X[0]+X[n-1])/2}" y="186" text-anchor="middle" font-family="Inter Tight" font-weight="700" font-size="17" fill="#fff">Req = ${fmt(1/R.reduce((a,r)=>a+1/r,0),2)} Ω</text></g><text x="140" y="48" text-anchor="middle" class="sv-r ${labels?'fd':''}" id="${id}I">I = ${fmt(R.reduce((a,r)=>a+V/r,0),2)} A</text>`;
+ $('#'+id).innerHTML=svg(520,310,s,'مقاومات على التوازي');const g=$('#'+id+'g');return X.map((x,i)=>Flow(g,`M60,164 L60,60 L${x},60 L${x},280 L60,280 L60,176`,{gap:30}).set(V/R[i]/4))}
+L.push({u:3,pg:'ص 71',en:'Example',ar:'مثال محلول: ثلاث مقاومات على التوازي',quiz:'l13',
+tx:()=>B(`<div class="box gr" style="justify-content:flex-start;font:16.5px/2 var(--f-body)"><span><b>مثال:</b> ثلاث مقاومات <span class="eq">R₁ = 6Ω</span> و <span class="eq">R₂ = 9Ω</span> و <span class="eq">R₃ = 18Ω</span> مربوطة على التوازي، والمقاومة المكافئة لها مربوطة عبر فرق جهد مقداره <span class="eq">18V</span>. احسب: 1- مقدار المقاومة المكافئة. 2- التيار المنساب في كل مقاومة. 3- التيار الكلي.</span></div>`)
+ +B(P_('حاول كل خطوة بنفسك أولاً، ثم اكشف الحل. ويمكنك تشغيل الحل المتحرك على الشكل.'))
+ +B(H('1- المقاومة المكافئة R<sub>eq</sub>')+`<div class="row">${inp('e1',3,'R<sub>eq</sub> =','Ω')}${chk('e1','e1s')}</div><div class="sol" id="e1s"><span class="eq">1/R<sub>eq</sub> = 1/6 + 1/9 + 1/18 = (3+2+1)/18 = 6/18</span> ⇐ <span class="eq">R<sub>eq</sub> = 18/6 = 3 Ω</span></div>`)
+ +B(H('2- التيار المنساب في كل مقاومة')+P_('بما أن الربط على التوازي: <span class="eq">V₁ = V₂ = V₃ = 18 V</span>')+`<div class="row">${inp('e2',3,'I₁ =')}${inp('e3',2,'I₂ =')}${inp('e4',1,'I₃ =','A')}</div><div class="row">${chk('e2,e3,e4','e2s')}</div><div class="sol" id="e2s"><span class="eq">I₁ = V/R₁ = 18/6 = 3 A</span><br><span class="eq">I₂ = V/R₂ = 18/9 = 2 A</span><br><span class="eq">I₃ = V/R₃ = 18/18 = 1 A</span></div>`)
+ +B(H('3- التيار الكلي')+`<div class="row">${inp('e5',6,'I<sub>total</sub> =','A')}${chk('e5','e5s')}</div><div class="sol" id="e5s"><span class="eq">I<sub>total</sub> = I₁ + I₂ + I₃ = 3 + 2 + 1 = 6 A</span><br>أو <span class="eq">I<sub>total</sub> = V / R<sub>eq</sub> = 18 / 3 = 6 A</span></div>`)
+ +B(concl('المقاومة المكافئة (3Ω) أصغر من أصغر مقاومة في المجموعة (6Ω)، وأكبر تيار يمر في أصغر مقاومة. تحقّق دائماً بطريقتين: مجموع تيارات الفروع = V ÷ R<sub>eq</sub>.')),
+fx:()=>fig('f13','fig. — المثال: الشحنات تتوزع بنسبة 3 : 2 : 1')+`<div class="act-b" style="padding:12px 20px">${stepsL(['المقاومة المكافئة: 1/Req = 1/6 + 1/9 + 1/18 ⇐ Req = 3Ω','فرق الجهد 18V على كل فرع، فالتيارات: 3A و 2A و 1A','التيار الكلي = 3 + 2 + 1 = 6A'],'st13')}</div>`,
+init(){parFig('f13',18,[6,9,18],true);const St=Stepper('st13',3,i=>{$('#f13eq').classList.toggle('on',i===0);[0,1,2].forEach(k=>$('#f13i'+k).classList.toggle('on',i>=1));$('#f13I').classList.toggle('on',i>=2)});St.wait=3200}
+});
+
+/* ---------- 14 short circuit ---------- */
+L.push({u:4,pg:'ص 72',en:'Short circuit',ar:'الدائرة القصيرة (الدائرة المقصورة)',quiz:'l14',
+tx:()=>B(P_('نربط مصباحين متساويين في مقاومتهما على التوالي بين قطبي بطارية، نلاحظ أن توهجهما متساوٍ بسبب تساوي التيار المنساب فيهما. لاحظ الشكل (38-a).'))
+ +B(P_(`إذا ربطنا <b>سلكاً موصلاً غليظاً</b> بين طرفي أحد المصباحين، نلاحظ انطفاء ذلك المصباح، لأن السلك الغليظ ولّد ${gl('short','دائرة قصيرة')} لذلك المصباح؛ فمعظم التيار ينساب في السلك الغليظ لأن مقاومته صغيرة جداً، والجزء القليل جداً من التيار الذي ينساب في المصباح لا يكفي لتوهجه. لاحظ الشكل (38-b).`))
+ +B(P_('أما المصباح الآخر فيكون توهجه <b>أكبر</b> مما كان عليه في الحالة الأولى، بسبب ازدياد التيار المنساب في الدائرة نتيجة نقصان مقاومتها المكافئة.'))
+ +B(`<div class="warn"><b>انتباه!</b><p style="margin:6px 0 0">تجنّب ربط الأميتر مباشرة مع المصدر (من غير وجود حمل في الدائرة)، لأن ذلك يؤدي إلى تلفه وتلف البطارية معاً (إذا كان المصدر ذا قدرة عالية)، لتعرضهما إلى دائرة قصيرة ينتج عنها تيار عالي المقدار.</p></div><div class="gp" id="f14w" style="border:1px solid var(--rule);border-top:0"></div><div class="row"><button class="btn red" id="bang">اربط الأميتر مباشرة بالبطارية</button><button class="btn" id="unbang">افصل</button></div>`),
+fx:()=>fig('f14','fig. 38 — (a) قبل ربط السلك الغليظ · (b) بعد ربطه')+`<div class="ctrl"><label>الشكل ${seg('s14',[[0,'(a) بدون السلك الغليظ'],[1,'(b) مع السلك الغليظ']])}</label></div>`+reads([['R<sub>eq</sub> (Ω)','r14R'],['تيار الدائرة (A)','r14I'],['المصباح الأول','r14a'],['المصباح الثاني','r14b']])+`<div class="note">بطارية 9V كما في شكل الكتاب؛ مقاومة كل مصباح 30Ω قيمة توضيحية مضافة.</div>`,
+init(){
+ const s=`${wire('M60,164 L60,100 L500,100 L500,270 L60,270 L60,176')}<g id="g14"></g>${battV(60,170)}<text x="96" y="210" class="sv-a">9 V</text>
+ ${lamp(200,76,'L14a')}${lamp(370,76,'L14b')}${dot(320,100)}${dot(420,100)}
+ <path id="tw14" d="M320,100 L320,30 L420,30 L420,100" fill="none" stroke="#3a2a1f" stroke-width="7" stroke-linejoin="round" pathLength="1" class="wd"/>
+ <text id="la14" x="200" y="140" text-anchor="middle" class="sv-a">مصباح متوهج</text><text id="lb14" x="370" y="140" text-anchor="middle" class="sv-a">مصباح متوهج</text>
+ <g id="lc14" class="fd"><text x="370" y="20" text-anchor="middle" class="sv-r">السلك الغليظ يولّد دائرة قصيرة</text></g>`;
+ $('#f14').innerHTML=svg(540,300,s,'الدائرة القصيرة');
+ const pa='M60,164 L60,100 L500,100 L500,270 L60,270 L60,176',pb='M60,164 L60,100 L320,100 L320,30 L420,30 L420,100 L500,100 L500,270 L60,270 L60,176';const F=Flow($('#g14'),pa);
+ const set=v=>{const sh=+v,I=sh?9/30:9/60,ba=sh?.95:.32;F.path(sh?pb:pa);F.set(I*3);setLamp('L14a',ba);setLamp('L14b',sh?0:.32);$('#tw14').classList.toggle('on',!!sh);$('#lc14').classList.toggle('on',!!sh);
+  $('#la14').textContent=sh?'المصباح أكثر توهجاً':'مصباح متوهج';$('#lb14').textContent=sh?'غير متوهج':'مصباح متوهج';cnt($('#r14R'),sh?30:60,0);cnt($('#r14I'),I,2);$('#r14a').textContent=sh?'أكثر توهجاً':'متوهج';$('#r14b').textContent=sh?'منطفئ':'متوهج'};
+ ON.s14=set;setSeg('s14',0);set(0);later(()=>{setSeg('s14',1);set(1)},2600);
+ // warning demo
+ const w=`<g id="wb">${battH(120,80)}</g><g id="wm">${meter(300,80,'A','m14w',30)}</g><path id="ww" d="M114,80 L60,80 L60,140 L300,140 L300,110 M126,80 L180,80 L180,30 L300,30 L300,50" fill="none" stroke="#3a2a1f" stroke-width="1.7" pathLength="1" class="wd"/>
+ <g id="spk" style="opacity:0">${[0,1,2,3].map(k=>`<g class="spark" style="animation-delay:${k*.12}s;transform-origin:${300+[-30,30,-20,25][k]}px ${80+[-30,-25,30,28][k]}px"><path d="M${300+[-30,30,-20,25][k]},${80+[-30,-25,30,28][k]} l6,-10 l-2,8 l8,-4 l-6,10" fill="#f0a830" stroke="#c0392b"/></g>`).join('')}${[0,1,2].map(k=>`<circle class="smoke" style="animation-delay:${k*.8}s;transform-box:fill-box;transform-origin:center" cx="${290+k*10}" cy="44" r="10" fill="#8e8d89"/>`).join('')}</g>
+ <text id="wt" x="420" y="86" class="sv-a" font-size="12">جاهز</text>`;
+ $('#f14w').innerHTML=svg(540,160,w,'تحذير الأميتر');
+ $('#bang').addEventListener('click',()=>{$('#ww').classList.add('on');later(()=>{setMeter('m14w',1.1);$('#wm').classList.add('shake');$('#spk').style.opacity=1;$('#wt').textContent='تيار عالٍ جداً: تلف الأميتر!';$('#wt').setAttribute('fill','#c0392b')},900)});
+ $('#unbang').addEventListener('click',()=>{$('#ww').classList.remove('on');setMeter('m14w',0);$('#wm').classList.remove('shake');$('#spk').style.opacity=0;$('#wt').textContent='جاهز';$('#wt').setAttribute('fill','#151515')});
+}});
+
+/* ---------- 15/16 cells ---------- */
+const cellH=(x,y,i,cls='')=>`<g class="cell ${cls}" data-c="${i}"><rect x="${x}" y="${y-17}" width="70" height="34" rx="4" fill="#2f2f2b" stroke="#151515"/><rect x="${x+44}" y="${y-17}" width="26" height="34" fill="#c9a24a"/><rect x="${x+70}" y="${y-6}" width="6" height="12" fill="#8a8a84" stroke="#151515" stroke-width=".7"/><text x="${x+57}" y="${y+5}" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="14">+</text><text x="${x+10}" y="${y+5}" font-family="Inter Tight" font-weight="800" font-size="14" fill="#fff">−</text><text x="${x+24}" y="${y-22}" text-anchor="middle" class="sv-m">1.5V</text></g>`;
+L.push({u:5,pg:'ص 73',en:'Cells in series',ar:'ربط الخلايا الكهربائية: 1- على التوالي',quiz:'l15',
+tx:()=>B(P_('كثير من الدوائر الكهربائية تحتاج إلى أكثر من خلية كهربائية واحدة، لذا تُربط الخلايا الكهربائية على التوالي أو على التوازي أو ربطاً مختلطاً (توالي وتوازي معاً)، وذلك لتجهيز الدائرة بالتيار أو الفولطية المناسبة.'))
+ +B(P_(`<b style="color:#2f8f3a">1- ربط الخلايا على التوالي:</b> يُربط القطب الموجب للخلية الأولى مع القطب السالب للخلية الثانية، والقطب الموجب للخلية الثانية مع القطب السالب للخلية الثالثة، وهكذا. لاحظ الشكل (39).`))
+ +B(`<div class="def">في هذا الربط تكون ${gl('emf','القوة الدافعة الكهربائية (emf)')} الكلية مساوية لمجموع emf للخلايا المربوطة.</div><div class="box pk"><span class="eq">emf<sub>total</sub> = emf₁ + emf₂ + emf₃ + …</span></div>`)
+ +B(H('فائدة هذا الربط')+P_('الحصول على فولطية كبيرة (قوة دافعة كهربائية أكبر) نتيجة جمع فولطيات الخلايا.'))
+ +B(H('مثال')+P_('خليتان متماثلتان emf كل منهما 1.5V مربوطتان على التوالي: <span class="eq">emf<sub>total</sub> = 1.5 + 1.5 = 3 V</span> (ضعف فولطية الخلية الواحدة).')),
+fx:()=>fig('f15','fig. 39 — خلايا مربوطة على التوالي (+ مع −)')+`<div class="ctrl"><label>عدد الخلايا ${seg('n15',[[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</label></div>`+reads([['emf الكلية','r15E'],['الحساب','r15c'],['توهج المصباح %','r15B']])+`<div class="note">المصباح ومقاومته توضيحيان؛ التوهج يتناسب مع مربع الفولطية.</div>`,
+init(){
+ const s=`<g id="c15"></g><path id="w15" class="w" d=""/><g id="g15"></g><line id="ar15" x1="0" y1="56" x2="0" y2="56" stroke="#c0392b" stroke-width="1.6" marker-start="url(#arr)" marker-end="url(#arr)" style="transition:all .6s var(--ease)"/><text id="t15" x="270" y="42" text-anchor="middle" class="sv-b" fill="#c0392b">1.5 V</text>${lamp(270,226,'L15')}`;
+ $('#f15').innerHTML=svg(540,280,s,'خلايا على التوالي');const F=Flow($('#g15'),'M0,0 L1,1');let prev=0;
+ const set=v=>{const n=+v,W=78,x0=270-n*W/2,x1=x0+n*W-2;let h='';for(let i=0;i<n;i++)h+=cellH(x0+i*W,110,i);$('#c15').innerHTML=h;
+  $$('#c15 .cell').forEach((c,i)=>{if(i>=prev&&!RM)c.animate([{transform:'translateY(-90px)',opacity:0},{transform:'translateY(6px)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:700,delay:(i-prev)*160,easing:'ease-out',fill:'backwards'})});prev=n;
+  const d=`M${x1+6},110 L500,110 L500,250 L40,250 L40,110 L${x0},110`;$('#w15').setAttribute('d',d);F.path(d);const E=1.5*n,b=clamp((E/6)**2,0,1);F.set(.25+E/6);setLamp('L15',b);
+  const ar=$('#ar15');ar.setAttribute('x1',x0);ar.setAttribute('x2',x1+6);cnt($('#t15'),E,1);later(()=>$('#t15').textContent=fmt(E,1)+' V',820);
+  cnt($('#r15E'),E,1);$('#r15c').textContent=Array(n).fill('1.5').join(' + ')+' V';$('#r15c').style.fontSize='16px';cnt($('#r15B'),Math.round(b*100),0)};
+ ON.n15=set;setSeg('n15',1);set(1);[2,3].forEach((n,k)=>later(()=>{if(prev===n-1){setSeg('n15',n);set(n)}},1500+k*1500));
+}});
+
+L.push({u:5,pg:'ص 73',en:'Cells in parallel',ar:'ربط الخلايا الكهربائية: 2- على التوازي',quiz:'l16',
+tx:()=>B(P_(`<b style="color:#2f8f3a">2- ربط الخلايا على التوازي:</b> تُربط الأقطاب الموجبة لجميع الخلايا معاً، وتُربط الأقطاب السالبة لها معاً. لاحظ الشكل (40).`))
+ +B(`<div class="def">في هذا الربط تكون القوة الدافعة الكهربائية (emf) الكلية مساوية لـ emf الخلية الواحدة (للخلايا المتماثلة).</div><div class="box pk"><span class="eq">emf<sub>total</sub> = emf₁ = emf₂ = …</span></div>`)
+ +B(H('فائدة هذا الربط')+P_('تبقى الفولطية مساوية لفولطية خلية واحدة، مع إمكانية تجهيز الدائرة بتيار أكبر.'))
+ +B(H('مثال')+P_('خليتان متماثلتان emf كل منهما 1.5V مربوطتان على التوازي: <span class="eq">emf<sub>total</sub> = 1.5 V</span> (تساوي فولطية كل منهما).'))
+ +B(H('قارن')+`<table><thead><tr><th>طريقة الربط</th><th>emf لخليتين 1.5V</th><th>الفائدة</th></tr></thead><tbody><tr><td style="font-family:var(--f-ar)">توالي</td><td>3 V</td><td style="font-family:var(--f-ar)">فولطية أكبر</td></tr><tr><td style="font-family:var(--f-ar)">توازي</td><td>1.5 V</td><td style="font-family:var(--f-ar)">تيار أكبر</td></tr></tbody></table>`),
+fx:()=>fig('f16','fig. 40 — خلايا مربوطة على التوازي (+ مع + و − مع −)')+`<div class="ctrl"><label>عدد الخلايا ${seg('n16',[[1,'1'],[2,'2'],[3,'3'],[4,'4']])}</label></div>`+reads([['emf الكلية','r16E'],['توهج المصباح','r16B']])+`<div class="bars"><div class="r"><span>التيار الممكن تجهيزه</span><span class="t"><i id="b16"></i></span><span id="b16t"></span></div></div><div class="note">شريط «التيار الممكن تجهيزه» توضيحي مضاف: يزداد بزيادة عدد الخلايا المتوازية.</div>`,
+init(){
+ const s=`<g id="c16"></g><path id="rl16" class="w" d="" pathLength="1" style="stroke-dasharray:1;transition:stroke-dashoffset 1s"/><path class="w" d="M310,70 L310,40 L480,40 L480,300 L140,300 L140,70 L170,70"/><g id="g16"></g>${lamp(330,276,'L16')}<text x="410" y="30" class="sv-b" fill="#c0392b" font-size="20">1.5 V</text><text x="320" y="62" class="sv-r">+</text><text x="150" y="62" class="sv-s">−</text>`;
+ $('#f16').innerHTML=svg(540,320,s,'خلايا على التوازي');const F=Flow($('#g16'),'M310,70 L310,40 L480,40 L480,300 L140,300 L140,70 L170,70').set(.6);setLamp('L16',.6);let prev=0;
+ const set=v=>{const n=+v;let h='';for(let i=0;i<n;i++)h+=`<path class="w" d="M170,${70+i*55} L200,${70+i*55} M276,${70+i*55} L310,${70+i*55}"/>${dot(170,70+i*55)}${dot(310,70+i*55)}`+cellH(200,70+i*55,i);$('#c16').innerHTML=h;
+  $$('#c16 .cell').forEach((c,i)=>{if(i>=prev&&!RM)c.animate([{transform:'translateX(-80px)',opacity:0},{transform:'none',opacity:1}],{duration:600,delay:(i-prev)*150,easing:'cubic-bezier(.34,1.56,.64,1)',fill:'backwards'})});prev=n;
+  const yb=70+(n-1)*55,rl=$('#rl16');rl.setAttribute('d',`M170,70 L170,${yb} M310,70 L310,${yb}`);rl.style.strokeDashoffset=1;requestAnimationFrame(()=>requestAnimationFrame(()=>rl.style.strokeDashoffset=0));
+  $('#r16E').textContent='1.5';$('#r16B').textContent='نفسه';$('#b16').style.width=n*25+'%';$('#b16t').textContent='×'+n};
+ ON.n16=set;setSeg('n16',1);set(1);[2,3].forEach((n,k)=>later(()=>{if(prev===n-1){setSeg('n16',n);set(n)}},1500+k*1500));
+}});
+
+/* ---------- 17 problems ---------- */
+L.push({u:6,pg:'ص 74',en:'Problems',ar:'مسائل الفصل',quiz:'l17',
+tx:()=>prob(1,P_('ما مقدار التيار المنساب خلال مقطع عرضي في موصل تعبر خلاله شحنات كهربائية مقدارها <span class="eq">9 μC</span> في زمن قدره <span class="eq">3 μs</span>؟')+`<div class="gp" id="q1f" style="border:1px solid var(--rule)"></div><div class="row"><button class="btn solid" id="q1go">▶ شغّل عبور الشحنات</button></div><div class="row">${inp('p1',3,'I =','A')}${chk('p1','p1s')}</div><div class="sol" id="p1s"><span class="eq">I = Q / t = (9×10⁻⁶ C) / (3×10⁻⁶ s) = 3 A</span></div>`)
+ +prob(2,P_('ثلاث مقاومات <span class="eq">R₁ = 3Ω</span> و <span class="eq">R₂ = 6Ω</span> و <span class="eq">R₃ = 9Ω</span> مربوطة على التوازي، والتيار الكلي <span class="eq">I = 11 A</span>. احسب: 1- المقاومة المكافئة. 2- فرق الجهد على طرفي كل مقاومة. 3- التيار المنساب في كل مقاومة.')+`<div class="row">${inp('p2a',1.636,'R<sub>eq</sub> =','Ω',0.05)}${inp('p2b',18,'V =','V',0.6)}</div><div class="row">${inp('p2c',6,'I₁ =')}${inp('p2d',3,'I₂ =')}${inp('p2e',2,'I₃ =','A')}</div><div class="row">${chk('p2a,p2b,p2c,p2d,p2e','p2s')}</div><div class="sol" id="p2s"><span class="eq">1/R<sub>eq</sub> = 1/3 + 1/6 + 1/9 = (6+3+2)/18 = 11/18</span> ⇐ <span class="eq">R<sub>eq</sub> = 18/11 ≈ 1.6 Ω</span><br><span class="eq">V = I × R<sub>eq</sub> = 11 × 18/11 = 18 V = V₁ = V₂ = V₃</span><br><span class="eq">I₁ = 18/3 = 6 A</span> ، <span class="eq">I₂ = 18/6 = 3 A</span> ، <span class="eq">I₃ = 18/9 = 2 A</span> (المجموع 11 A ✓)</div>`)
+ +prob(3,P_('المقاومتان <span class="eq">R</span> و <span class="eq">2Ω</span> رُبطتا على التوالي ثم على طرفي مصدر فرق جهده <span class="eq">12V</span> فانساب تيار <span class="eq">2A</span>. احسب: 1- مقدار المقاومة المجهولة R. 2- فرق الجهد على طرفي كل مقاومة.')+`<div class="row">${inp('p3a',4,'R =','Ω')}${inp('p3b',4,'V<sub>2Ω</sub> =')}${inp('p3c',8,'V<sub>R</sub> =','V')}</div><div class="row">${chk('p3a,p3b,p3c','p3s')}</div><div class="sol" id="p3s"><span class="eq">R<sub>eq</sub> = V / I = 12 / 2 = 6 Ω</span> ⇐ <span class="eq">R = R<sub>eq</sub> − 2 = 6 − 2 = 4 Ω</span><br><span class="eq">V<sub>2Ω</sub> = I × 2 = 2 × 2 = 4 V</span> ، <span class="eq">V<sub>R</sub> = I × R = 2 × 4 = 8 V</span> (المجموع 12 V ✓)</div>`),
+fx:()=>fig('q2f','السؤال الثاني — تظهر القيم عند عرض الحل')+fig('q3f','السؤال الثالث — تظهر القيم عند عرض الحل'),
+init(){
+ const q1=`${cyl(40,70,460,60,'#d8b58a')}<ellipse cx="270" cy="70" rx="15" ry="30" fill="rgba(192,57,43,.15)" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="4 3"/><text x="270" y="122" text-anchor="middle" class="sv-a" font-size="12">المقطع العرضي</text><g id="q1g"></g>
+ <text x="40" y="22" class="sv-s" id="q1t">t = 0 μs</text><text x="500" y="22" text-anchor="end" class="sv-s" id="q1q">Q = 0 μC</text>`;
+ $('#q1f').innerHTML=svg(540,135,q1,'شحنات تعبر مقطعاً');const g=$('#q1g'),D=[];for(let i=0;i<14;i++){const c=document.createElementNS(NS,'circle');c.setAttribute('r',4);c.setAttribute('fill','#c0392b');g.appendChild(c);D.push({c,x:50+i*32,y:50+Math.random()*40})}
+ let run=0,T=0,passed=0;tick(dt=>{D.forEach(d=>{if(run)d.x+=110*dt;if(d.x>490)d.x=50;d.c.setAttribute('cx',d.x.toFixed(1));d.c.setAttribute('cy',d.y)});if(run){T+=dt;const k=Math.min(1,T/3);$('#q1t').textContent=`t = ${fmt(3*k,1)} μs`;$('#q1q').textContent=`Q = ${fmt(9*k,1)} μC`;if(k>=1)run=0}});
+ $('#q1go').addEventListener('click',()=>{T=0;run=1});
+ parFig('q2f',18,[3,6,9],true);
+ const s3=`${wire('M60,164 L60,70 L150,70 M250,70 L320,70 M420,70 L500,70 L500,270 L60,270 L60,176')}<g id="q3g"></g>${battV(60,170)}<text x="96" y="210" class="sv-a">12 V</text><rect x="150" y="58" width="100" height="24" fill="#f4f1ea"/>${zig(150,250,70)}<rect x="320" y="58" width="100" height="24" fill="#f4f1ea"/>${zig(320,420,70)}
+ <text x="200" y="104" text-anchor="middle" class="sv-m" id="q3r">R = ?</text><text x="370" y="104" text-anchor="middle" class="sv-m">2Ω</text><text x="285" y="240" text-anchor="middle" class="sv-r">I = 2 A</text>
+ <g id="q3l" class="fd"><path d="M150,40 v-10 h100 v10 M320,40 v-10 h100 v10" fill="none" stroke="#c0392b"/><text x="200" y="22" text-anchor="middle" class="sv-r">V<tspan font-size="10">R</tspan> = 8V</text><text x="370" y="22" text-anchor="middle" class="sv-r">V<tspan font-size="10">2Ω</tspan> = 4V</text></g>`;
+ $('#q3f').innerHTML=svg(540,300,s3,'مقاومتان على التوالي');Flow($('#q3g'),'M60,164 L60,70 L500,70 L500,270 L60,270 L60,176').set(.8);
+ document.querySelector('[data-sol="p2s"]').addEventListener('click',()=>{const o=!$('#p2s').classList.contains('on');[0,1,2].forEach(k=>$('#q2fi'+k).classList.toggle('on',o));$('#q2fI').classList.toggle('on',o)});
+ document.querySelector('[data-sol="p3s"]').addEventListener('click',()=>{const o=!$('#p3s').classList.contains('on');$('#q3l').classList.toggle('on',o);$('#q3r').textContent=o?'R = 4Ω':'R = ?'});
+}});
+
+/* ---------- 18 final ---------- */
+const SUMMARY=[['(a)','قانون أوم: <span class="eq">R = V / I</span> ، والأوم مقاومة موصل فرق جهده 1V ويمر فيه 1A. تقاس المقاومة بالأميتر والفولطميتر، أو مباشرة بالأوميتر والمقاومة مفصولة عن الدائرة.'],
+ ['(b)','تتوقف المقاومة على: درجة الحرارة، وطول الموصل (طردياً)، ومساحة مقطعه (عكسياً)، ونوع مادته: <span class="eq">R ∝ L / A</span>.'],
+ ['(c)','التوالي: <span class="eq">I = I₁ = I₂</span> ، <span class="eq">V = V₁ + V₂</span> ، <span class="eq">R<sub>eq</sub> = R₁ + R₂</span> — مسرب واحد، وتلف مصباح يطفئ الجميع.'],
+ ['(d)','التوازي: <span class="eq">V = V₁ = V₂</span> ، <span class="eq">I = I₁ + I₂</span> ، <span class="eq">1/R<sub>eq</sub> = 1/R₁ + 1/R₂</span> — عدة مسارب، وهي طريقة ربط الأجهزة المنزلية.'],
+ ['(e)','الدائرة القصيرة: مسار مقاومته صغيرة جداً يسلكه معظم التيار. لا تربط الأميتر مباشرة بين قطبي المصدر.'],
+ ['(f)','الخلايا على التوالي: emf الكلية = مجموع emf الخلايا (فولطية أكبر). على التوازي: emf الكلية = emf خلية واحدة (تيار أكبر).']];
+L.push({u:6,pg:'ص 60–74',en:'Final check',ar:'الاختبار النهائي والخلاصة',full:true,
+tx:()=>`<div class="lg"><div class="tx">${B(H('Partial Details · الخلاصة')+`<ul class="sumlist">${SUMMARY.map(([l,t],i)=>`<li style="--i:${i}"><span class="lt">${l}</span><span>${t}</span></li>`).join('')}</ul><div class="row" style="margin-top:12px"><button class="btn solid" id="copy">انسخ ملخص الدراسة</button><span class="msg" id="copym"></span></div>`)}</div>
+ <div class="tx" style="border:0">${B(H('نتيجتك')+`<div class="reads" style="border:1px solid var(--rule)"><div><span class="k">الاختبار النهائي</span><span class="v" id="fsc">0 / 6</span></div><div><span class="k">كل أسئلة الكورس</span><span class="v" id="asc">0</span></div></div><p id="fmsg" style="margin-top:12px"></p>`)}</div></div>
+ ${['f1','f2','f3','f4','f5','f6'].map(quiz).join('')}
+ <footer class="note" style="border-top:1px solid var(--ink);padding:20px 34px;font:13px/2 var(--f-ar)"><b>المصدر:</b> كتاب الفيزياء للصف الثالث المتوسط — الفصل الثالث، البنود 8-3 إلى 11-3 (الصفحات 60–74). النصوص والأنشطة والأدوات والخطوات والاستنتاجات والأمثلة والمسائل مأخوذة من الكتاب.<br><b>أُضيف لهذا الكورس (ليس من الكتاب):</b> إعادة رسم الأشكال وتحريكها، والقيم العددية في التجارب التفاعلية (مذكورة تحت كل تجربة)، وأسئلة التحقق والاختبار النهائي، وتمرين التصنيف، ومثلث قانون أوم، والمختبر الحر، وتعريفات المصطلحات المنبثقة، وشريط التيار الممكن في توازي الخلايا.<br><b>أُعدّ لـ:</b> [اسم المدرّس / المدرسة]</footer>`,
+init(){$('#copy').addEventListener('click',()=>{const t='ملخص: المقاومة الكهربائية وقانون أوم\n'+SUMMARY.map(([l,x])=>l+' '+x.replace(/<[^>]+>/g,'')).join('\n');const m=$('#copym');
+ const done=()=>{m.className='msg ok';m.textContent='تم النسخ.'};if(navigator.clipboard)navigator.clipboard.writeText(t).then(done,()=>{m.className='msg no';m.textContent='تعذّر النسخ، حدّد النص وانسخه يدوياً.'});else{m.textContent='حدّد النص وانسخه يدوياً.'}});finalScore()}
+});
+function finalScore(){const f=$('#fsc');if(!f)return;const ids=['f1','f2','f3','f4','f5','f6'],ans=ids.filter(i=>ST.quiz[i]),ok=ans.filter(i=>ST.quiz[i].first).length;f.textContent=`${ok} / 6`;
+ const all=Object.keys(QZ).filter(i=>ST.quiz[i]);$('#asc').textContent=`${all.filter(i=>ST.quiz[i].first).length} / ${Object.keys(QZ).length}`;
+ $('#fmsg').textContent=ans.length<6?`بقي ${6-ans.length} من 6 أسئلة.`:ok>=5?'ممتاز! أتقنت الفصل.':ok>=3?'جيد. راجع الدروس التي أخطأت في أسئلتها.':'راجع الدروس من جديد، ثم أعد المحاولة بعد إعادة الضبط.'}
+
+/* =================== QUIZZES =================== */
+Object.assign(QZ,{
+ l1:{q:'موصل فرق الجهد بين طرفيه 1V ويمر فيه تيار 1A. مقاومته:',o:['1 Ω','2 Ω','0 Ω'],a:0,e:'هذا تعريف الأوم: R = V/I = 1/1 = 1 Ω.'},
+ l2:{q:'في نشاط قياس المقاومة، كيف يُربط الأميتر والفولطميتر؟',o:['الأميتر على التوالي مع المقاومة، والفولطميتر على التوازي بين طرفيها','الأميتر على التوازي، والفولطميتر على التوالي','كلاهما على التوالي مع المقاومة'],a:0,e:'الأميتر يقيس التيار المار في المقاومة فيُربط على التوالي، والفولطميتر يقيس فرق الجهد بين طرفيها فيُربط على التوازي.'},
+ l3:{q:'عند قياس مقاومة بجهاز الأوميتر يجب أن تكون المقاومة:',o:['موصولة بدائرة مغلقة يمر فيها تيار','غير موصولة بدائرة كهربائية','مربوطة على التوالي مع بطارية'],a:1,e:'يتوجب أن تكون المقاومة المطلوب قياسها غير موصولة بدائرة كهربائية (أو في دائرة مفتوحة I = 0).'},
+ l4:{q:'عند تسخين سلك نحاس مربوط على التوالي مع مصباح، فإن توهج المصباح:',o:['يزداد لأن مقاومة النحاس تقل','يقل لأن مقاومة النحاس تزداد فيقل التيار','لا يتغير لأن مقاومة النحاس ثابتة'],a:1,e:'المواد الموصلة النقية كالنحاس تزداد مقاومتها بارتفاع درجة الحرارة، فيقل تيار الدائرة ويقل التوهج.'},
+ l5:{q:'عند تحريك الماسكين نحو بعضهما على سلك النيكل كروم، قراءة الأميتر:',o:['تزداد لأن طول السلك المستعمل يقل فتقل مقاومته','تقل لأن المقاومة تزداد','لا تتغير'],a:0,e:'المقاومة تتناسب طردياً مع الطول؛ تقصير السلك يقلل المقاومة فيزداد التيار والتوهج.'},
+ l6:{q:'سلكان من المادة نفسها وبالطول نفسه، مساحة مقطع الثاني ضعف الأول. مقاومة الثاني:',o:['ضعف مقاومة الأول','تساوي مقاومة الأول','نصف مقاومة الأول'],a:2,e:'المقاومة تتناسب عكسياً مع مساحة المقطع، فمضاعفة المقطع تنصّف المقاومة.'},
+ l7:{q:'سلكان من الحديد والفضة متماثلان في الطول والمقطع ودرجة الحرارة. أيهما مقاومته أكبر؟',o:['سلك الفضة','سلك الحديد','متساويان'],a:1,e:'المقاومة خاصية للمادة، ومقاومة الحديد أكبر من مقاومة الفضة المماثلة له.'},
+ l8:{q:'مقاومتان 4Ω و 6Ω مربوطتان على التوالي. المقاومة المكافئة:',o:['10 Ω','2.4 Ω','24 Ω'],a:0,e:'في التوالي Req = R₁ + R₂ = 4 + 6 = 10 Ω.'},
+ l9:{q:'بزيادة عدد المصابيح المربوطة على التوالي، توهج كل مصباح:',o:['يزداد','يقل','لا يتغير'],a:1,e:'تزداد المقاومة المكافئة فيقل تيار الدائرة، فيقل توهج كل مصباح.'},
+ l10:{q:'مقاومتان 6Ω و 3Ω مربوطتان على التوازي. المقاومة المكافئة:',o:['9 Ω','2 Ω','4.5 Ω'],a:1,e:'1/Req = 1/6 + 1/3 = 3/6 ⇐ Req = 2 Ω، وهي أصغر من أصغر مقاومة.'},
+ l11:{q:'عند إضافة مصباح ثالث على التوازي، توهج كل مصباح:',o:['يقل','لا يتغير','يصبح صفراً'],a:1,e:'فرق الجهد على كل مصباح يبقى مساوياً لفرق جهد المصدر، فلا يتغير توهجه، بينما يزداد التيار الرئيسي.'},
+ l12:{q:'لماذا تُربط الأجهزة الكهربائية المنزلية على التوازي؟',o:['لأن تلف أحدها أو إطفاءه لا يقطع التيار عن البقية','لأن التيار يكون متساوياً في جميع الأجهزة','لأن المقاومة المكافئة تزداد بزيادة الأجهزة'],a:0,e:'في التوازي كل جهاز متصل مباشرة بالمصدر عبر فرعه الخاص، فتوقف فرع لا يؤثر في الفروع الأخرى.'},
+ l13:{q:'في المثال المحلول (6 و 9 و 18 أوم على التوازي)، في أي مقاومة يمر أكبر تيار؟',o:['18 Ω','9 Ω','6 Ω'],a:2,e:'فرق الجهد متساوٍ على الفروع، فالتيار I = V/R أكبر في أصغر مقاومة: 18/6 = 3 A.'},
+ l14:{q:'عند ربط سلك غليظ بين طرفي أحد مصباحين على التوالي، يصبح توهج المصباح الآخر:',o:['أقل من السابق','أكبر من السابق','صفراً'],a:1,e:'تقل المقاومة المكافئة للدائرة فيزداد التيار، فيتوهج المصباح الآخر أكثر.'},
+ l15:{q:'ثلاث خلايا متماثلة emf كلٍّ منها 1.5V مربوطة على التوالي. emf الكلية:',o:['1.5 V','4.5 V','0.5 V'],a:1,e:'على التوالي تُجمع: 1.5 + 1.5 + 1.5 = 4.5 V.'},
+ l16:{q:'ما فائدة ربط الخلايا على التوازي؟',o:['الحصول على فولطية أكبر','الحصول على تيار أكبر مع بقاء الفولطية مساوية لفولطية خلية واحدة','تقليل تيار الدائرة'],a:1,e:'في التوازي emf الكلية تساوي emf الخلية الواحدة، مع إمكانية تجهيز الدائرة بتيار أكبر.'},
+ l17:{q:'في السؤال الثالث، لماذا نطرح 2Ω من 6Ω لإيجاد R؟',o:['لأن المقاومتين على التوالي فـ Req = R + 2','لأن المقاومتين على التوازي','لأن التيار يتوزع بين المقاومتين'],a:0,e:'في التوالي Req = R₁ + R₂، و Req = V/I = 12/2 = 6Ω، إذن R = 6 − 2 = 4Ω.'},
+ f1:{q:'وحدة قياس المقاومة الكهربائية هي:',o:['الفولط','الأوم','الأمبير'],a:1,e:'تقاس المقاومة بالأوم ورمزه Ω.'},
+ f2:{q:'موصل فرق الجهد بين طرفيه 12V ويمر فيه تيار 3A. مقاومته:',o:['36 Ω','0.25 Ω','4 Ω'],a:2,e:'R = V/I = 12/3 = 4 Ω.'},
+ f3:{q:'تصبح بعض المواد فائقة التوصيل عند:',o:['انخفاض درجة حرارتها انخفاضاً كبيراً','ارتفاع درجة حرارتها كثيراً','زيادة طولها'],a:0,e:'انخفاض درجة حرارة بعض المواد انخفاضاً كبيراً يجعلها فائقة التوصيل.'},
+ f4:{q:'من المواد التي تبقى مقاومتها ثابتة تقريباً مهما تغيرت درجة حرارتها:',o:['النحاس','المنكانين','الكاربون'],a:1,e:'المنكانين والكونستنتان مقاومتهما ثابتة تقريباً، بينما النحاس تزداد مقاومته والكاربون تقل بالتسخين.'},
+ f5:{q:'بزيادة عدد المصابيح المربوطة على التوازي، فإن التيار الرئيسي في الدائرة:',o:['يزداد','يقل','لا يتغير'],a:0,e:'التيار الرئيسي يساوي مجموع تيارات الفروع، وتقل المقاومة المكافئة بزيادة عددها.'},
+ f6:{q:'خليتان متماثلتان emf كلٍّ منهما 1.5V مربوطتان على التوازي. emf الكلية:',o:['3 V','1.5 V','0.75 V'],a:1,e:'على التوازي emf الكلية تساوي emf الخلية الواحدة: 1.5 V.'}
+});
+L.forEach((l,i)=>{if(l.quiz&&QZ[l.quiz])QZ[l.quiz].l=i});
+
+/* =================== ROUTER =================== */
+const FIN=L.length-1;
+const isDone=i=>i===FIN?['f1','f2','f3','f4','f5','f6'].every(k=>ST.quiz[k]):L[i].quiz?!!ST.quiz[L[i].quiz]:!!ST.done[i];
+function status(){let n=0;for(let i=1;i<L.length;i++)if(isDone(i))n++;$('#doneN').textContent=n;$('#totN').textContent=L.length-1;$('#pfill').style.width=(n/(L.length-1)*100)+'%';
+ const a=Object.keys(QZ).filter(k=>ST.quiz[k]);$('#score').textContent=`${a.filter(k=>ST.quiz[k].first).length} / ${a.length}`;
+ $$('#side a').forEach(x=>x.classList.toggle('done',isDone(+x.dataset.i)));finalScore()}
+function side(){let h='',u=-1;L.forEach((l,i)=>{if(l.u!==u){u=l.u;h+=`<h3>${String(u).padStart(2,'0')} · ${U[u]}</h3>`}h+=`<a href="#l${i}" data-i="${i}"><span class="ck"></span><span>${l.ar}<small>${l.en} · ${l.pg}</small></span></a>`});$('#side').innerHTML=h}
+let CUR=-1;
+function go(i,push=true){i=clamp(i|0,0,FIN);clearScene();hideTip();CUR=i;const l=L[i],st=$('#stage');let h='';
+ if(l.cover)h=l.tx();
+ else{const no=String(i).padStart(2,'0');
+  h=`<header class="lh"><div class="tag"><span class="lbl">Lesson ${no} / ${FIN}</span><span class="lbl red">${U[l.u]}</span><span class="pg">${l.pg}</span></div><div><h1>${l.ar}</h1></div><div class="big${l.en.length>9?' long':''}" aria-hidden="true">${l.en.split('').map((c,k)=>`<span style="animation-delay:${k*40}ms">${c===' '?'&nbsp;':c}</span>`).join('')}</div><div class="no">${no}</div></header>`;
+  h+=l.full?l.tx():`<div class="lg"><div class="tx">${l.tx()}</div><div class="fx"><div class="fx-in">${l.fx()}</div></div></div>${l.quiz?quiz(l.quiz):''}`}
+ const p=L[i-1],n=L[i+1];h+=`<nav class="pnav"><button data-go="${i-1}" ${p?'':'disabled'}><small>→ السابق</small>${p?p.ar:''}</button><button data-go="${i+1}" ${n?'':'disabled'}><small>التالي ←</small>${n?n.ar:''}</button></nav>`;
+ st.innerHTML=`<div class="page">${h}</div>`;$$('.blk',st).forEach((b,k)=>b.style.setProperty('--i',k));
+ try{l.init&&l.init()}catch(e){console.error('lesson '+i,e)}
+ $$('[data-quiz]',st).forEach(q=>renderQuiz(q.dataset.quiz));
+ const sl=$('.steps',st);if(sl&&STEP[sl.id])later(()=>{if(STEP[sl.id].i<=0)STEP[sl.id].run()},1400);
+ if(!l.quiz&&!l.full){ST.done[i]=1;save()}
+ $$('#side a').forEach(a=>a.classList.toggle('cur',+a.dataset.i===i));const ca=$(`#side a[data-i="${i}"]`);if(ca)ca.scrollIntoView({block:'nearest'});
+ $('#side').classList.remove('open');document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);
+ if(push&&location.hash!=='#l'+i)history.replaceState(null,'','#l'+i);status()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(+g.dataset.go);return}
+ const a=e.target.closest('#side a');if(a){e.preventDefault();go(+a.dataset.i);return}
+ const d=e.target.closest('[data-der]');if(d){const rows=$$('#'+d.dataset.der+' div');if(d.dataset.a==='all')rows.forEach(r=>r.classList.add('on'));else{const k=rows.findIndex(r=>!r.classList.contains('on'));if(k>=0)rows[k].classList.add('on');else rows.forEach(r=>r.classList.remove('on'))}}});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#l(\d+)$/);if(m&&+m[1]!==CUR)go(+m[1],false)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft'&&CUR<FIN)go(CUR+1);else if(e.key==='ArrowRight'&&CUR>0)go(CUR-1)});
+$('#menu').addEventListener('click',e=>{e.stopPropagation();$('#side').classList.toggle('open')});
+document.addEventListener('click',e=>{if(!e.target.closest('#side,#menu'))$('#side').classList.remove('open')},true);
+$('#reset').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm=1;b.textContent='اضغط مرة أخرى للتأكيد';later(()=>{delete b.dataset.arm;b.textContent='إعادة ضبط'},3000);setTimeout(()=>{if(b.dataset.arm){delete b.dataset.arm;b.textContent='إعادة ضبط'}},3000);return}
+ delete b.dataset.arm;b.textContent='إعادة ضبط';try{localStorage.removeItem(KEY)}catch(x){}ST={done:{},quiz:{}};go(CUR)});
+side();{const m=location.hash.match(/^#l(\d+)$/);go(m?+m[1]:0,false)}
+}
+</script>
+</body>
+</html>
